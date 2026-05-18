@@ -1,0 +1,1080 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Escape de la Hélade: El Templo del Tiempo</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Cinzel (Estilo Griego) y Montserrat -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Montserrat', sans-serif;
+        }
+        .greek-title {
+            font-family: 'Cinzel', serif;
+        }
+        /* Cenefa griega decorativa mediante CSS */
+        .greek-border {
+            background-color: #1e293b;
+            background-image: repeating-linear-gradient(90deg, transparent, transparent 20px, #eab308 20px, #eab308 40px, transparent 40px, transparent 60px, #eab308 60px, #eab308 80px);
+            height: 8px;
+            width: 100%;
+        }
+    </style>
+</head>
+<body class="bg-slate-900 text-slate-100 min-h-screen flex flex-col justify-between overflow-x-hidden selection:bg-amber-500 selection:text-slate-900">
+
+    <!-- CABECERA PRINCIPAL -->
+    <header class="bg-slate-950 border-b border-amber-500/30 sticky top-0 z-40">
+        <div class="greek-border"></div>
+        <div class="max-w-6xl mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center space-x-3">
+                <span class="text-3xl text-amber-500"><i class="fa-solid fa-g temple-icon">🏛️</i></span>
+                <div>
+                    <h1 class="greek-title text-lg md:text-2xl font-bold tracking-wider text-amber-400">ESCAPE DE LA HÉLADE</h1>
+                    <p class="text-[10px] md:text-xs text-slate-400 tracking-widest uppercase">El Templo del Tiempo - 1º ESO</p>
+                </div>
+            </div>
+            
+            <!-- Marcadores en vivo -->
+            <div class="flex items-center space-x-4">
+                <div class="bg-slate-900 px-3 py-1.5 rounded-lg border border-amber-500/20 text-center">
+                    <span class="text-[10px] text-amber-500 uppercase block font-bold">Puntos</span>
+                    <span id="score-val" class="text-lg font-bold text-white">0</span>
+                </div>
+                <div class="bg-slate-900 px-3 py-1.5 rounded-lg border border-amber-500/20 text-center">
+                    <span class="text-[10px] text-rose-400 uppercase block font-bold">Vidas</span>
+                    <span id="lives-val" class="text-lg font-bold text-rose-500 flex justify-center gap-1">
+                        <i class="fa-solid fa-heart"></i>
+                        <i class="fa-solid fa-heart"></i>
+                        <i class="fa-solid fa-heart"></i>
+                    </span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- CUERPO PRINCIPAL DEL JUEGO -->
+    <main class="flex-grow max-w-4xl w-full mx-auto px-4 py-6 flex flex-col justify-center">
+        
+        <!-- BARRA DE PROGRESO DE LOS TEMPLOS -->
+        <div class="mb-6 bg-slate-950 p-3 rounded-xl border border-slate-800">
+            <div class="flex justify-between text-xs text-slate-400 mb-2">
+                <span>Progreso del viaje</span>
+                <span id="progress-text">Entrando al Templo...</span>
+            </div>
+            <div class="w-full bg-slate-800 h-2.5 rounded-full overflow-hidden">
+                <div id="progress-bar" class="bg-gradient-to-r from-amber-500 to-yellow-300 h-full transition-all duration-500" style="width: 5%"></div>
+            </div>
+            <div class="grid grid-cols-3 text-center text-[10px] mt-2 font-semibold">
+                <div id="badge-1" class="text-amber-500"><i class="fa-solid fa-map"></i> 1. Geografía e Inicio</div>
+                <div id="badge-2" class="text-slate-500"><i class="fa-solid fa-landmark-dome"></i> 2. Épocas y Democracia</div>
+                <div id="badge-3" class="text-slate-500"><i class="fa-solid fa-crown"></i> 3. Alejandro e Imperio</div>
+            </div>
+        </div>
+
+        <!-- CONTENEDOR DINÁMICO DE PANTALLAS -->
+        <div id="game-card" class="bg-slate-950/80 backdrop-blur-md border-2 border-amber-500/40 rounded-2xl p-6 md:p-8 shadow-2xl relative overflow-hidden transition-all duration-300">
+            <!-- Patrón de fondo decorativo -->
+            <div class="absolute inset-0 opacity-5 pointer-events-none bg-[radial-gradient(#f59e0b_1px,transparent_1px)] [background-size:16px_16px]"></div>
+            
+            <div id="screen-container">
+                <!-- El JS cargará las pantallas aquí de manera dinámica -->
+            </div>
+        </div>
+
+        <!-- BOTONES AUXILIARES (APUNTES Y PISTA) -->
+        <div class="mt-6 flex justify-between gap-4">
+            <button onclick="toggleDossier()" class="flex-1 bg-slate-950 hover:bg-slate-900 text-amber-400 hover:text-amber-300 border border-amber-500/30 px-4 py-3 rounded-xl font-bold transition-all flex items-center justify-center gap-2 text-sm">
+                <i class="fa-solid fa-book-open"></i> Abrir Pergamino de Apuntes
+            </button>
+            <button onclick="showAthenaHint()" class="bg-amber-600 hover:bg-amber-500 text-slate-950 px-4 py-3 rounded-xl font-bold transition-all flex items-center justify-center gap-2 text-sm shadow-lg shadow-amber-600/20">
+                <i class="fa-solid fa-lightbulb"></i> ¿Una pista, Glauka?
+            </button>
+        </div>
+
+    </main>
+
+    <!-- PERGAMINO DE APUNTES FLOTANTE (DOSSIER) -->
+    <div id="dossier-modal" class="fixed inset-0 bg-slate-950/90 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-stone-100 text-slate-900 rounded-2xl border-4 border-amber-600 max-w-2xl w-full max-h-[85vh] flex flex-col shadow-2xl overflow-hidden">
+            <div class="bg-amber-800 text-amber-100 p-4 flex justify-between items-center border-b-2 border-amber-950">
+                <h3 class="greek-title font-bold text-lg md:text-xl flex items-center gap-2"><i class="fa-solid fa-scroll"></i> Pergamino de Sabiduría de la Hélade</h3>
+                <button onclick="toggleDossier()" class="text-amber-100 hover:text-white bg-amber-950/40 hover:bg-amber-950 px-3 py-1.5 rounded-lg text-sm transition-all"><i class="fa-solid fa-xmark"></i> Cerrar</button>
+            </div>
+            
+            <!-- Contenido de los apuntes cargados dinámicamente -->
+            <div class="p-6 overflow-y-auto space-y-6 text-sm leading-relaxed" style="font-family: 'Montserrat', sans-serif;">
+                
+                <!-- Sección 1 -->
+                <section class="border-b-2 border-stone-200 pb-4">
+                    <h4 class="font-bold text-amber-800 text-base uppercase mb-2">1. Geografía y la Hélade</h4>
+                    <p class="mb-2"><strong>La Hélade</strong> era el territorio de la antigua civilización griega. Abarcaba la <strong>península Balcánica</strong>, las costas de <strong>Asia Menor</strong> y múltiples islas de los mares <strong>Jónico y Egeo</strong>.</p>
+                    <p class="mb-2"><strong>¿Por qué se dividieron en Polis?</strong> El relieve griego tiene montañas muy altas y valles estrechos que dificultaban la comunicación por tierra. Por ello, no crearon un único país, sino <strong>polis (ciudades-Estado independientes)</strong> con sus propias leyes.</p>
+                    <p><strong>¿Qué los unía?</strong> Se sentían "helenos", compartían la misma cultura (<strong>la Hélade</strong>), la misma religión (mitos y dioses), el idioma y las obras literarias de <strong>Homero (La Ilíada y la Odisea)</strong>.</p>
+                </section>
+
+                <!-- Sección 2 -->
+                <section class="border-b-2 border-stone-200 pb-4">
+                    <h4 class="font-bold text-amber-800 text-base uppercase mb-2">2. Época Arcaica y Clásica</h4>
+                    <p class="mb-2"><strong>Época Arcaica (S. VIII - VI a.C.):</strong> Época de gran expansión por el Mediterráneo (colonizaciones por falta de tierras) y nacimiento de tiranías u oligarquías en las polis.</p>
+                    <p class="mb-2"><strong>Época Clásica (S. V - IV a.C.):</strong> Esplendor griego. Se produjeron las <strong>Guerras Médicas</strong> (griegos contra el Imperio Persa, que huyó en desbandada). Nació la <strong>democracia en Atenas</strong> (donde los ciudadanos decidían votando), mientras que Esparta mantuvo una oligarquía militar.</p>
+                    <p><strong>Guerra del Peloponeso:</strong> Conflicto civil devastador entre la propia Atenas y Esparta, que debilitó a toda Grecia.</p>
+                </section>
+
+                <!-- Sección 3 -->
+                <section class="pb-2">
+                    <h4 class="font-bold text-amber-800 text-base uppercase mb-2">3. Alejandro Magno y el Helenismo</h4>
+                    <p class="mb-2"><strong>Macedonia y Alejandro Magno:</strong> Filipo II unificó Grecia, y su hijo Alejandro conquistó el gigantesco Imperio Persa ganando batallas míticas como <strong>Gránico, Issos y Gaugamela</strong>.</p>
+                    <p class="mb-2"><strong>Fin de la Conquista:</strong> Llegó hasta el río Indo en la victoria de <strong>Hidaspes (326 a.C.)</strong>, donde sus exhaustos soldados se negaron a continuar. Alejandro murió de vuelta a los <strong>33 años</strong>, en el año <strong>323 a.C.</strong></p>
+                    <p class="mb-2"><strong>Los 4 Reinos Helenísticos:</strong> Al no dejar sucesor, sus generales dividieron el imperio en 4 reinos: <strong>Macedonia, Egipto (Ptolomeos), Reino Seléucida y Pérgamo</strong>.</p>
+                    <p><strong>¿Qué es el Helenismo?</strong> La maravillosa herencia de expansión y fusión de la cultura griega por todo el mundo conocido, usando el griego como idioma internacional.</p>
+                </section>
+            </div>
+            
+            <div class="bg-stone-200 p-4 border-t border-stone-300 text-center text-xs text-stone-600 font-semibold">
+                ¡Usa este Pergamino si tienes dudas en las misiones o preguntas del Kahoot!
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL DE PISTA DE GLAUKA -->
+    <div id="hint-modal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-slate-900 border-2 border-amber-500 rounded-2xl max-w-sm w-full p-6 text-center shadow-2xl relative">
+            <div class="absolute -top-12 left-1/2 -translate-x-1/2 bg-amber-500 text-slate-950 w-20 h-20 rounded-full flex items-center justify-center text-4xl border-4 border-slate-900 shadow-xl">
+                🦉
+            </div>
+            <h4 class="greek-title font-bold text-lg text-amber-400 mt-8 mb-3">Glauka te aconseja...</h4>
+            <p id="hint-text" class="text-slate-300 text-sm mb-6 italic">"Aquí aparecerá un consejo sabio..."</p>
+            <button onclick="closeAthenaHint()" class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold px-6 py-2 rounded-lg transition-all text-sm w-full">¡Entendido, sabia Glauka!</button>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="bg-slate-950 py-4 text-center text-xs text-slate-500 border-t border-slate-900">
+        <p>Creado para repasar Geografía e Historia de 1º de ESO • ¡Buena suerte, heroína de la Hélade!</p>
+    </footer>
+
+    <!-- LOGIC DEL JUEGO -->
+    <script>
+        // CONFIGURACIÓN DE AUDIO SINTÉTICO (Web Audio API)
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        
+        function playSound(type) {
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+
+            if (type === 'success') {
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(523.25, audioCtx.currentTime); // C5
+                osc.frequency.setValueAtTime(659.25, audioCtx.currentTime + 0.1); // E5
+                osc.frequency.setValueAtTime(783.99, audioCtx.currentTime + 0.2); // G5
+                gain.gain.setValueAtTime(0.1, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.4);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.4);
+            } else if (type === 'error') {
+                osc.type = 'sawtooth';
+                osc.frequency.setValueAtTime(150, audioCtx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(80, audioCtx.currentTime + 0.3);
+                gain.gain.setValueAtTime(0.1, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.3);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.3);
+            } else if (type === 'click') {
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(600, audioCtx.currentTime);
+                gain.gain.setValueAtTime(0.05, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.08);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.08);
+            } else if (type === 'victory') {
+                const notes = [261.63, 329.63, 392.00, 523.25, 659.25, 783.99, 1046.50];
+                notes.forEach((freq, i) => {
+                    const o = audioCtx.createOscillator();
+                    const g = audioCtx.createGain();
+                    o.connect(g);
+                    g.connect(audioCtx.destination);
+                    o.frequency.setValueAtTime(freq, audioCtx.currentTime + i * 0.12);
+                    g.gain.setValueAtTime(0.1, audioCtx.currentTime + i * 0.12);
+                    g.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + i * 0.12 + 0.25);
+                    o.start(audioCtx.currentTime + i * 0.12);
+                    o.stop(audioCtx.currentTime + i * 0.12 + 0.25);
+                });
+            }
+        }
+
+        // BASE DE DATOS DEL JUEGO
+        const gameState = {
+            currentStage: 'intro', // intro, story1, puzzle1, kahoot1, story2, puzzle2, kahoot2, story3, puzzle3, kahoot3, end
+            score: 0,
+            lives: 3,
+            playerName: '',
+            kahootQuestionIndex: 0,
+            timer: 20,
+            timerInterval: null,
+            puzzle1State: {
+                slots: ['', '', '', '', ''],
+                solution: ['Π', 'Ο', 'Λ', 'Ι', 'Σ'] // POLIS en griego antiguo
+            },
+            puzzle2State: {
+                enteredCode: ''
+            },
+            puzzle3State: {
+                selectedLeft: null,
+                selectedRight: null,
+                matchedPairs: []
+            }
+        };
+
+        const kahootQuestions = {
+            stage1: [
+                {
+                    q: "¿Por qué los antiguos griegos se organizaron en polis autónomas en lugar de un único Estado unificado?",
+                    options: [
+                        { text: "Por el relieve montañoso y valles estrechos que dificultaban el transporte terrestre", isCorrect: true },
+                        { text: "Porque hablaban dialectos totalmente diferentes que impedían la convivencia", isCorrect: false },
+                        { text: "Porque odiaban construir carreteras y preferían solo viajar en barco de lujo", isCorrect: false },
+                        { text: "Porque el rey Alejandro Magno decretó que unificarse estaba prohibido por ley", isCorrect: false }
+                    ],
+                    hint: "Mira cómo es el relieve de Grecia en el Pergamino: ¡grandes montañas!"
+                },
+                {
+                    q: "¿Qué significaba para un antiguo habitante pertenecer a la 'Hélade'?",
+                    options: [
+                        { text: "Tener el mismo rey absoluto y obedecer una única capital política", isCorrect: false },
+                        { text: "Sentirse miembro de una misma comunidad con la misma lengua, mitos y costumbres", isCorrect: true },
+                        { text: "Tener la obligación de ser un soldado espartano desde los siete años de edad", isCorrect: false },
+                        { text: "Vivir únicamente en las islas del mar Jónico y pescar atunes a diario", isCorrect: false }
+                    ],
+                    hint: "La Hélade no era un país unido políticamente, sino una comunidad cultural."
+                },
+                {
+                    q: "¿Cuáles son los dos famosos poemas épicos atribuidos a Homero que unieron la cultura de los griegos?",
+                    options: [
+                        { text: "La Odisea del Peloponeso y las Crónicas de Esparta", isCorrect: false },
+                        { text: "La Teogonía de los Dioses y el Mito del Minotauro", isCorrect: false },
+                        { text: "La Ilíada y la Odisea", isCorrect: true },
+                        { text: "La Batalla del Gránico y las Memorias de Alejandro Magno", isCorrect: false }
+                    ],
+                    hint: "Uno cuenta la guerra de Troya y el otro el larguísimo regreso a casa de Ulises."
+                }
+            ],
+            stage2: [
+                {
+                    q: "¿Qué acontecimiento definió la Época Arcaica (siglos VIII al VI a.C.)?",
+                    options: [
+                        { text: "La colonización y expansión por el Mediterráneo debido a la escasez de tierras cultivables", isCorrect: true },
+                        { text: "El fin definitivo de la democracia en la península del Peloponeso", isCorrect: false },
+                        { text: "La coronación de Alejandro Magno tras derrotar al terrible rey persa Darío", isCorrect: false },
+                        { text: "La construcción del gran Partenón de Atenas tras la victoria en Maratón", isCorrect: false }
+                    ],
+                    hint: "Al no tener suficiente espacio o recursos, los griegos cogieron barcos y buscaron nuevas tierras."
+                },
+                {
+                    q: "Durante la Época Clásica, ¿qué sistema político nació en Atenas, permitiendo a los ciudadanos participar en decisiones?",
+                    options: [
+                        { text: "La Oligarquía Militarizada", isCorrect: false },
+                        { text: "La Democracia Directa", isCorrect: true },
+                        { text: "La Tiranía Hereditaria", isCorrect: false },
+                        { text: "El Imperio Centralizado", isCorrect: false }
+                    ],
+                    hint: "Viene del griego 'demos' (pueblo) y 'kratos' (poder). ¡El poder del pueblo!"
+                },
+                {
+                    q: "¿Cómo se llamó el gran conflicto militar donde las polis griegas lucharon unidas contra la invasión del Imperio Persa?",
+                    options: [
+                        { text: "Guerra del Peloponeso", isCorrect: false },
+                        { text: "Guerras Médicas", isCorrect: true },
+                        { text: "Guerra Troyana", isCorrect: false },
+                        { text: "Guerra de los Diádocos", isCorrect: false }
+                    ],
+                    hint: "Se llamaban así porque los griegos llamaban 'medos' a los persas."
+                }
+            ],
+            stage3: [
+                {
+                    q: "¿Cuál fue la gran batalla en el 326 a.C. cerca del río Indo tras la cual los soldados de Alejandro se negaron a avanzar?",
+                    options: [
+                        { text: "Batalla del Gránico", isCorrect: false },
+                        { text: "Batalla de Issos", isCorrect: false },
+                        { text: "Batalla de Gaugamela", isCorrect: false },
+                        { text: "Batalla de Hidaspes", isCorrect: true }
+                    ],
+                    hint: "Está al final del río Indo. El cansancio y las lluvias monzónicas detuvieron el avance."
+                },
+                {
+                    q: "¿Qué fue el fenómeno cultural conocido como el 'Helenismo'?",
+                    options: [
+                        { text: "La expansión y fusión de la cultura griega por todo el mundo de Asia Menor y Oriente", isCorrect: true },
+                        { text: "La creencia obligatoria en un único dios supremo llamado Helio", isCorrect: false },
+                        { text: "El arte de construir templos decorados exclusivamente con hermosos leones", isCorrect: false },
+                        { text: "El idioma secreto que solo utilizaban los espías espartanos en tiempos de guerra", isCorrect: false }
+                    ],
+                    hint: "Consistió en la difusión de las letras, ciencia e idioma griegos a través del imperio."
+                },
+                {
+                    q: "Tras la súbita muerte de Alejandro Magno a los 33 años, ¿qué ocurrió con su colosal imperio?",
+                    options: [
+                        { text: "Se mantuvo unido bajo el mandato de su valiente esposa Roxana", isCorrect: false },
+                        { text: "Fue asimilado de forma inmediata por el Imperio Romano naciente", isCorrect: false },
+                        { text: "Sus generales lo dividieron en cuatro reinos helenísticos hereditarios", isCorrect: true },
+                        { text: "Toda la población decidió autogobernarse en una asamblea gigante", isCorrect: false }
+                    ],
+                    hint: "Egipto, Macedonia, Pérgamo y el Reino Seléucida fueron esos pedazos."
+                }
+            ]
+        };
+
+        const puzzlesInfo = {
+            puzzle1: {
+                intro: "El Oráculo te corta el paso. Para entrar, debes colocar las letras griegas en el orden correcto para formar la palabra que significa 'Ciudad-Estado independiente'.",
+                clues: ["P - O - L - I - S", "Letras griegas equivalentes: Π (P), Ο (O), Λ (L), Ι (I), Σ (S)"]
+            },
+            puzzle2: {
+                intro: "Frente a ti se encuentra el Cofre de Alejandro Magno, protegido por un candado digital de 4 dígitos. Lee bien las pistas históricas de los apuntes para hallar la clave numérica.",
+                clues: ["Los 3 primeros dígitos corresponden al año exacto antes de Cristo (a.C.) en que falleció Alejandro Magno.", "El último dígito es la cantidad de reinos helenísticos en los que se dividió el imperio al morir él."]
+            },
+            puzzle3: {
+                intro: "El Altar Mayor de Zeus está apagado. Empareja de forma correcta los conceptos históricos de la izquierda con su definición de la derecha para restaurar la luz del Olimpo.",
+                pairs: [
+                    { id: 1, left: "Homero", right: "Creador de la Ilíada y la Odisea" },
+                    { id: 2, left: "Roxana", right: "Princesa asiática que se casó con Alejandro" },
+                    { id: 3, left: "Democracia", right: "Poder del pueblo inventado en Atenas" },
+                    { id: 4, left: "Esparta", right: "Polis con una oligarquía militar rígida" }
+                ]
+            }
+        };
+
+        // GESTIÓN DEL FLUJO DE PANTALLAS
+        function render() {
+            const container = document.getElementById('screen-container');
+            let html = '';
+
+            // Actualizar HUD
+            document.getElementById('score-val').textContent = gameState.score;
+            renderHearts();
+            updateProgressBar();
+
+            switch (gameState.currentStage) {
+                case 'intro':
+                    html = `
+                        <div class="text-center py-6">
+                            <span class="text-6xl mb-4 block animate-bounce">🦉</span>
+                            <h2 class="greek-title text-2xl md:text-4xl font-black text-amber-400 mb-4">¡Saludos, Heroína del Tiempo!</h2>
+                            <p class="text-slate-300 max-w-lg mx-auto mb-8 text-sm md:text-base">
+                                El Templo de la Sabiduría de la Hélade se ha cerrado. La única forma de escapar y demostrar tus conocimientos de 1º de ESO es resolviendo las pruebas que la lechuza <span class="text-amber-400 font-bold">Glauka</span> tiene preparadas para ti. ¿Estás lista?
+                            </p>
+                            <div class="max-w-xs mx-auto space-y-4">
+                                <div>
+                                    <label class="block text-xs uppercase text-amber-500 font-semibold mb-2 text-left">Introduce tu nombre de héroe/heroína:</label>
+                                    <input type="text" id="player-name-input" placeholder="Ej. Atenea, Hércules..." class="w-full bg-slate-900 border border-amber-500/40 rounded-xl px-4 py-3 text-white text-center font-bold focus:outline-none focus:border-amber-500">
+                                </div>
+                                <button onclick="startGame()" class="w-full bg-gradient-to-r from-amber-500 to-yellow-400 text-slate-950 font-black text-lg py-4 px-6 rounded-xl hover:scale-105 transition-all shadow-xl shadow-amber-500/10">
+                                    ¡EMPEZAR LA AVENTURA!
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                    break;
+
+                case 'story1':
+                    html = `
+                        <div class="space-y-6">
+                            <div class="flex items-center space-x-4 border-b border-slate-800 pb-4">
+                                <span class="text-5xl">🗺️</span>
+                                <div>
+                                    <span class="text-xs uppercase text-amber-500 font-bold">Templo I: Orígenes de Grecia</span>
+                                    <h3 class="greek-title text-xl font-bold text-white">Misión 1: La entrada secreta</h3>
+                                </div>
+                            </div>
+                            <p class="text-slate-300 leading-relaxed text-sm md:text-base">
+                                Bienvenido/a, <span class="text-amber-400 font-bold font-sans">${gameState.playerName}</span>. Estás a las puertas del primer santuario. El relieve de Grecia está lleno de montañas y costas escarpadas, lo que obligó a sus gentes a vivir aislados en pequeñas ciudades autosuficientes. 
+                            </p>
+                            <div class="bg-amber-500/10 border-l-4 border-amber-500 p-4 rounded-r-xl">
+                                <p class="text-xs text-amber-400 font-bold uppercase mb-1">El Desafío de Glauka:</p>
+                                <p class="text-sm text-slate-200">
+                                    Para abrir las gigantescas puertas de bronce debes deletrear la palabra que los antiguos griegos usaban para definir a estas "ciudades-Estado independientes". Pero deberás hacerlo usando caracteres griegos originales.
+                                </p>
+                            </div>
+                            <button onclick="goToStage('puzzle1')" class="w-full bg-slate-900 hover:bg-slate-800 border-2 border-amber-500/40 text-amber-400 py-3 rounded-xl font-bold transition-all text-sm">
+                                ¡Resolver el Puzle de la Puerta!
+                            </button>
+                        </div>
+                    `;
+                    break;
+
+                case 'puzzle1':
+                    html = `
+                        <div class="space-y-6">
+                            <h3 class="greek-title text-xl font-bold text-amber-400 text-center border-b border-slate-800 pb-4"><i class="fa-solid fa-key"></i> Descifra: La Ciudad-Estado</h3>
+                            <p class="text-xs text-slate-400 text-center">${puzzlesInfo.puzzle1.intro}</p>
+                            
+                            <!-- Slots para colocar las letras -->
+                            <div class="flex justify-center gap-3 py-6">
+                                ${gameState.puzzle1State.slots.map((char, index) => `
+                                    <div onclick="removeLetterFromSlot(${index})" class="w-12 h-16 md:w-16 md:h-20 bg-slate-900 border-2 ${char ? 'border-amber-500 text-amber-400' : 'border-slate-800 text-slate-600'} rounded-xl flex items-center justify-center text-2xl md:text-3xl font-black cursor-pointer hover:border-amber-400 transition-all">
+                                        ${char || '?'}
+                                    </div>
+                                `).join('')}
+                            </div>
+
+                            <!-- Botones con letras disponibles -->
+                            <div class="text-center space-y-2">
+                                <p class="text-xs uppercase text-amber-500 font-bold">Tus piedras de letras disponibles:</p>
+                                <div class="flex justify-center gap-2">
+                                    ${['Λ', 'Ο', 'Σ', 'Π', 'Ι'].map(char => `
+                                        <button onclick="addLetterToSlot('${char}')" class="w-10 h-10 md:w-12 md:h-12 bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-600 rounded-lg text-lg font-bold transition-all transform active:scale-95">
+                                            ${char}
+                                        </button>
+                                    `).join('')}
+                                </div>
+                            </div>
+
+                            <div class="flex gap-4 pt-4">
+                                <button onclick="resetPuzzle1()" class="flex-1 bg-slate-900 hover:bg-slate-800 text-slate-400 py-3 rounded-xl font-semibold text-xs border border-slate-800 transition-all">
+                                    Reiniciar Piedras
+                                </button>
+                                <button onclick="checkPuzzle1()" class="flex-1 bg-gradient-to-r from-amber-500 to-yellow-400 text-slate-950 py-3 rounded-xl font-bold text-sm hover:scale-105 transition-all">
+                                    Comprobar Palabra
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                    break;
+
+                case 'kahoot1':
+                    html = renderKahootScreen('stage1');
+                    break;
+
+                case 'story2':
+                    html = `
+                        <div class="space-y-6">
+                            <div class="flex items-center space-x-4 border-b border-slate-800 pb-4">
+                                <span class="text-5xl">🏛️</span>
+                                <div>
+                                    <span class="text-xs uppercase text-amber-500 font-bold">Templo II: Época Clásica</span>
+                                    <h3 class="greek-title text-xl font-bold text-white">Misión 2: El cofre de los secretos</h3>
+                                </div>
+                            </div>
+                            <p class="text-slate-300 leading-relaxed text-sm md:text-base">
+                                ¡Increíble! Has entrado al corazón de la Época Clásica. Es el momento del nacimiento de la <span class="text-amber-400 font-bold">Democracia</span> en Atenas, pero también de terribles batallas y conquistas que cambiaron el mundo.
+                            </p>
+                            <div class="bg-amber-500/10 border-l-4 border-amber-500 p-4 rounded-r-xl">
+                                <p class="text-xs text-amber-400 font-bold uppercase mb-1">El Desafío de Glauka:</p>
+                                <p class="text-sm text-slate-200">
+                                    Glauka ha encontrado un candado numérico que protege las memorias de Alejandro Magno. Debes descifrar los apuntes para conseguir el número clave de cuatro dígitos y desbloquear el siguiente reto Kahoot.
+                                </p>
+                            </div>
+                            <button onclick="goToStage('puzzle2')" class="w-full bg-slate-900 hover:bg-slate-800 border-2 border-amber-500/40 text-amber-400 py-3 rounded-xl font-bold transition-all text-sm">
+                                ¡Examinar Candado!
+                            </button>
+                        </div>
+                    `;
+                    break;
+
+                case 'puzzle2':
+                    html = `
+                        <div class="space-y-6 text-center">
+                            <h3 class="greek-title text-xl font-bold text-amber-400 border-b border-slate-800 pb-4"><i class="fa-solid fa-lock"></i> El Candado del Olimpo</h3>
+                            <p class="text-xs text-slate-400 max-w-md mx-auto">${puzzlesInfo.puzzle2.intro}</p>
+                            
+                            <!-- Pistas visuales rápidas -->
+                            <div class="grid grid-cols-2 gap-4 max-w-md mx-auto my-6 text-left">
+                                <div class="bg-slate-900 p-3 rounded-xl border border-slate-800">
+                                    <span class="text-xs text-amber-400 block font-bold">Pistas 1, 2 y 3:</span>
+                                    <span class="text-xs text-slate-300 font-sans">Año a.C. en el que falleció Alejandro Magno. (Sugerencia: murió a los 33 años de edad).</span>
+                                </div>
+                                <div class="bg-slate-900 p-3 rounded-xl border border-slate-800">
+                                    <span class="text-xs text-amber-400 block font-bold">Pista 4 (Último dígito):</span>
+                                    <span class="text-xs text-slate-300 font-sans">El número de reinos helenísticos en los que se fraccionó su imperio.</span>
+                                </div>
+                            </div>
+
+                            <!-- Teclado del Candado -->
+                            <div class="max-w-xs mx-auto space-y-4">
+                                <div class="bg-slate-950 border-2 border-slate-800 rounded-xl p-4 text-center">
+                                    <div class="text-xs uppercase tracking-wider text-slate-500 mb-1">Código Ingresado</div>
+                                    <div id="entered-code-display" class="text-4xl font-black text-amber-400 tracking-widest font-mono">
+                                        ${gameState.puzzle2State.enteredCode.padEnd(4, '-')}
+                                    </div>
+                                </div>
+                                
+                                <div class="grid grid-cols-3 gap-2">
+                                    ${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(num => `
+                                        <button onclick="pressPadlockKey('${num}')" class="bg-slate-900 hover:bg-slate-800 border border-slate-800 text-white font-bold py-3 rounded-xl text-lg active:scale-95 transition-all">
+                                            ${num}
+                                        </button>
+                                    `).join('')}
+                                    <button onclick="clearPadlock()" class="bg-rose-950 hover:bg-rose-900 border border-rose-800 text-rose-300 font-bold py-3 rounded-xl text-xs active:scale-95 transition-all">
+                                        BORRAR
+                                    </button>
+                                    <button onclick="pressPadlockKey('0')" class="bg-slate-900 hover:bg-slate-800 border border-slate-800 text-white font-bold py-3 rounded-xl text-lg active:scale-95 transition-all">
+                                        0
+                                    </button>
+                                    <button onclick="checkPuzzle2()" class="bg-emerald-950 hover:bg-emerald-900 border border-emerald-800 text-emerald-300 font-bold py-3 rounded-xl text-xs active:scale-95 transition-all">
+                                        ABRIR
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                    break;
+
+                case 'kahoot2':
+                    html = renderKahootScreen('stage2');
+                    break;
+
+                case 'story3':
+                    html = `
+                        <div class="space-y-6">
+                            <div class="flex items-center space-x-4 border-b border-slate-800 pb-4">
+                                <span class="text-5xl">⚡</span>
+                                <div>
+                                    <span class="text-xs uppercase text-amber-500 font-bold">Templo III: Alejandro Magno y el Helenismo</span>
+                                    <h3 class="greek-title text-xl font-bold text-white">Misión 3: El Altar de las Alianzas</h3>
+                                </div>
+                            </div>
+                            <p class="text-slate-300 leading-relaxed text-sm md:text-base">
+                                ¡Extraordinario! Has alcanzado la cumbre del Monte Olimpo, pero los altares dedicados a las grandes figuras de la Hélade han perdido su energía. Las piezas literarias y militares de los apuntes están desconectadas.
+                            </p>
+                            <div class="bg-amber-500/10 border-l-4 border-amber-500 p-4 rounded-r-xl">
+                                <p class="text-xs text-amber-400 font-bold uppercase mb-1">El Desafío de Glauka:</p>
+                                <p class="text-sm text-slate-200">
+                                    Empareja de manera lógica los nombres de grandes personajes y conceptos con su correspondiente definición de los apuntes. ¡Conéctalos a todos para canalizar el rayo de Zeus!
+                                </p>
+                            </div>
+                            <button onclick="goToStage('puzzle3')" class="w-full bg-slate-900 hover:bg-slate-800 border-2 border-amber-500/40 text-amber-400 py-3 rounded-xl font-bold transition-all text-sm">
+                                ¡Activar el Altar Mayor!
+                            </button>
+                        </div>
+                    `;
+                    break;
+
+                case 'puzzle3':
+                    html = `
+                        <div class="space-y-6">
+                            <h3 class="greek-title text-xl font-bold text-amber-400 text-center border-b border-slate-800 pb-4"><i class="fa-solid fa-link"></i> El Altar de las Alianzas</h3>
+                            <p class="text-xs text-slate-400 text-center">${puzzlesInfo.puzzle3.intro}</p>
+                            
+                            <div class="grid grid-cols-2 gap-6 my-6">
+                                <!-- Columna de Conceptos (Izquierda) -->
+                                <div class="space-y-3">
+                                    <span class="text-xs uppercase text-amber-500 font-bold block mb-1 text-center">Términos</span>
+                                    ${puzzlesInfo.puzzle3.pairs.map(item => {
+                                        const isMatched = gameState.puzzle3State.matchedPairs.includes(item.id);
+                                        const isSelected = gameState.puzzle3State.selectedLeft === item.id;
+                                        return `
+                                            <button onclick="selectPuzzle3Item('left', ${item.id})" ${isMatched ? 'disabled' : ''} class="w-full text-left p-3 rounded-xl border text-xs md:text-sm font-bold transition-all ${
+                                                isMatched ? 'bg-emerald-950/40 border-emerald-500/40 text-emerald-400 cursor-not-allowed' :
+                                                isSelected ? 'bg-amber-500/20 border-amber-500 text-amber-300 scale-95' :
+                                                'bg-slate-900 border-slate-800 text-slate-100 hover:border-amber-500/40'
+                                            }">
+                                                ${item.left} ${isMatched ? ' <i class="fa-solid fa-check float-right text-emerald-400"></i>' : ''}
+                                            </button>
+                                        `;
+                                    }).join('')}
+                                </div>
+
+                                <!-- Columna de Definiciones (Derecha) -->
+                                <div class="space-y-3">
+                                    <span class="text-xs uppercase text-amber-500 font-bold block mb-1 text-center">Definiciones</span>
+                                    ${puzzlesInfo.puzzle3.pairs.map(item => {
+                                        const isMatched = gameState.puzzle3State.matchedPairs.includes(item.id);
+                                        const isSelected = gameState.puzzle3State.selectedRight === item.id;
+                                        return `
+                                            <button onclick="selectPuzzle3Item('right', ${item.id})" ${isMatched ? 'disabled' : ''} class="w-full text-left p-3 rounded-xl border text-xs md:text-sm transition-all ${
+                                                isMatched ? 'bg-emerald-950/40 border-emerald-500/40 text-emerald-400 cursor-not-allowed' :
+                                                isSelected ? 'bg-amber-500/20 border-amber-500 text-amber-300 scale-95' :
+                                                'bg-slate-900 border-slate-800 text-slate-100 hover:border-amber-500/40'
+                                            }">
+                                                ${item.right}
+                                            </button>
+                                        `;
+                                    }).join('')}
+                                </div>
+                            </div>
+
+                            <button onclick="checkPuzzle3()" class="w-full bg-gradient-to-r from-amber-500 to-yellow-400 text-slate-950 py-3 rounded-xl font-bold text-sm hover:scale-105 transition-all">
+                                Canalizar Energía
+                            </button>
+                        </div>
+                    `;
+                    break;
+
+                case 'kahoot3':
+                    html = renderKahootScreen('stage3');
+                    break;
+
+                case 'end':
+                    const rank = gameState.score > 2500 ? 'HÉROE SUPREMO DEL OLIMPO' : 'FILÓSOFO DE LA ACADEMIA';
+                    html = `
+                        <div class="text-center py-6 space-y-6">
+                            <span class="text-7xl block animate-bounce">👑</span>
+                            <h2 class="greek-title text-2xl md:text-4xl font-black text-amber-400">¡Santuario Completado!</h2>
+                            <p class="text-slate-300 max-w-lg mx-auto text-sm md:text-base">
+                                ¡Increíble hazaña, <span class="text-amber-400 font-bold">${gameState.playerName}</span>! Has conseguido escapar con éxito de todos los peligros de la antigua Grecia, demostrando un dominio absoluto sobre la Hélade, la democracia y las hazañas de Alejandro Magno.
+                            </p>
+
+                            <!-- Certificado / Tarjeta de Logro -->
+                            <div class="max-w-md mx-auto bg-stone-100 text-slate-900 border-8 border-amber-600 rounded-xl p-6 shadow-2xl relative text-left">
+                                <div class="absolute inset-0 border border-amber-950 m-1 pointer-events-none"></div>
+                                <h4 class="greek-title font-bold text-center text-amber-800 text-lg md:text-xl border-b-2 border-amber-800 pb-2 mb-4">Laurel del Triunfador</h4>
+                                <p class="text-xs uppercase text-slate-500 text-center tracking-wider mb-2">Por cuanto ha demostrado gran sabiduría en Geografía e Historia de 1º de ESO:</p>
+                                <p class="text-center text-2xl font-black text-slate-900 tracking-wide font-serif mb-4">${gameState.playerName}</p>
+                                
+                                <div class="grid grid-cols-2 gap-4 border-t border-stone-300 pt-4 text-center">
+                                    <div>
+                                        <span class="text-[10px] text-slate-500 uppercase block">Rango Obtenido</span>
+                                        <span class="text-xs font-black text-amber-800 block">${rank}</span>
+                                    </div>
+                                    <div>
+                                        <span class="text-[10px] text-slate-500 uppercase block">Puntuación Final</span>
+                                        <span class="text-base font-black text-slate-900 block">${gameState.score} Pts</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <button onclick="restartGame()" class="bg-gradient-to-r from-amber-500 to-yellow-400 text-slate-950 font-black text-base py-3 px-8 rounded-xl hover:scale-105 transition-all shadow-xl shadow-amber-500/10">
+                                <i class="fa-solid fa-arrow-rotate-left"></i> Volver a Jugar
+                            </button>
+                        </div>
+                    `;
+                    break;
+
+                case 'gameover':
+                    html = `
+                        <div class="text-center py-10 space-y-6">
+                            <span class="text-7xl block animate-pulse">💀</span>
+                            <h2 class="greek-title text-2xl md:text-4xl font-black text-rose-500">¿El Fin de tu Viaje?</h2>
+                            <p class="text-slate-300 max-w-md mx-auto text-sm md:text-base">
+                                Te has quedado sin corazones ante la dura mirada de los dioses. Pero recuerda que en Grecia, los grandes sabios caían y volvían a levantarse. Consulta el pergamino flotante para reforzar tu sabiduría y vuelve a intentarlo.
+                            </p>
+                            <button onclick="restartGame()" class="bg-rose-600 hover:bg-rose-500 text-white font-bold py-3 px-8 rounded-xl hover:scale-105 transition-all shadow-lg shadow-rose-600/20">
+                                <i class="fa-solid fa-shield-halved"></i> Intentar de Nuevo
+                            </button>
+                        </div>
+                    `;
+                    break;
+            }
+
+            container.innerHTML = html;
+        }
+
+        // FUNCIONES DE CONTROL DE JUEGO
+        function startGame() {
+            const input = document.getElementById('player-name-input');
+            const name = input.value.trim() || 'Heroína Anónima';
+            gameState.playerName = name;
+            gameState.currentStage = 'story1';
+            playSound('click');
+            render();
+        }
+
+        function restartGame() {
+            gameState.currentStage = 'intro';
+            gameState.score = 0;
+            gameState.lives = 3;
+            gameState.kahootQuestionIndex = 0;
+            resetPuzzleStates();
+            playSound('click');
+            render();
+        }
+
+        function goToStage(stageName) {
+            gameState.currentStage = stageName;
+            playSound('click');
+            if (stageName.startsWith('kahoot')) {
+                gameState.kahootQuestionIndex = 0;
+                startTimer();
+            } else {
+                clearInterval(gameState.timerInterval);
+            }
+            render();
+        }
+
+        function resetPuzzleStates() {
+            gameState.puzzle1State = { slots: ['', '', '', '', ''], solution: ['Π', 'Ο', 'Λ', 'Ι', 'Σ'] };
+            gameState.puzzle2State = { enteredCode: '' };
+            gameState.puzzle3State = { selectedLeft: null, selectedRight: null, matchedPairs: [] };
+        }
+
+        // CONTROL DE CORAZONES/VIDAS
+        function renderHearts() {
+            const container = document.getElementById('lives-val');
+            container.innerHTML = '';
+            for (let i = 0; i < 3; i++) {
+                if (i < gameState.lives) {
+                    container.innerHTML += '<i class="fa-solid fa-heart"></i>';
+                } else {
+                    container.innerHTML += '<i class="fa-regular fa-heart opacity-30"></i>';
+                }
+            }
+        }
+
+        function loseLife() {
+            gameState.lives--;
+            playSound('error');
+            if (gameState.lives <= 0) {
+                clearInterval(gameState.timerInterval);
+                gameState.currentStage = 'gameover';
+            }
+            render();
+        }
+
+        // CONTROL DE BARRA DE PROGRESO DE LOS TEMPLOS
+        function updateProgressBar() {
+            const progressMap = {
+                'intro': { pct: 5, badge: 1, text: "En los muelles del Mar Egeo..." },
+                'story1': { pct: 15, badge: 1, text: "Caminando hacia la Hélade..." },
+                'puzzle1': { pct: 25, badge: 1, text: "Descifrando la puerta secreta..." },
+                'kahoot1': { pct: 35, badge: 1, text: "Desafío Kahoot: Geografía..." },
+                'story2': { pct: 50, badge: 2, text: "Cruzando el Ágora de Atenas..." },
+                'puzzle2': { pct: 60, badge: 2, text: "Abriendo el cofre secreto..." },
+                'kahoot2': { pct: 70, badge: 2, text: "Desafío Kahoot: Las Épocas..." },
+                'story3': { pct: 80, badge: 3, text: "Llegando al Altar de Zeus..." },
+                'puzzle3': { pct: 90, badge: 3, text: "Uniendo las alianzas..." },
+                'kahoot3': { pct: 95, badge: 3, text: "Desafío Kahoot: Alejandro Magno..." },
+                'end': { pct: 100, badge: 3, text: "¡Olimpo Conquistado!" },
+                'gameover': { pct: 0, badge: 1, text: "Derrotado en batalla..." }
+            };
+
+            const step = progressMap[gameState.currentStage] || { pct: 5, badge: 1, text: "Viajando..." };
+            const progressBar = document.getElementById('progress-bar');
+            progressBar.style.width = step.pct + '%';
+            document.getElementById('progress-text').textContent = step.text;
+
+            // Actualizar insignias de templos
+            document.getElementById('badge-1').className = step.badge >= 1 ? 'text-amber-500 font-bold' : 'text-slate-500';
+            document.getElementById('badge-2').className = step.badge >= 2 ? 'text-amber-500 font-bold' : 'text-slate-500';
+            document.getElementById('badge-3').className = step.badge >= 3 ? 'text-amber-500 font-bold' : 'text-slate-500';
+        }
+
+        // PUZLE 1: ARRASTRAR/COLOCAR LETRAS GRIEGAS
+        function addLetterToSlot(letter) {
+            playSound('click');
+            const slots = gameState.puzzle1State.slots;
+            const emptyIdx = slots.indexOf('');
+            if (emptyIdx !== -1) {
+                slots[emptyIdx] = letter;
+                render();
+            }
+        }
+
+        function removeLetterFromSlot(index) {
+            playSound('click');
+            gameState.puzzle1State.slots[index] = '';
+            render();
+        }
+
+        function resetPuzzle1() {
+            playSound('click');
+            gameState.puzzle1State.slots = ['', '', '', '', ''];
+            render();
+        }
+
+        function checkPuzzle1() {
+            const slots = gameState.puzzle1State.slots;
+            const sol = gameState.puzzle1State.solution;
+            const isCorrect = slots.every((val, index) => val === sol[index]);
+
+            if (isCorrect) {
+                playSound('success');
+                gameState.score += 500;
+                showSuccessScreen("¡Puerta del Templo Desbloqueada!", "Has formado con éxito la palabra 'POLIS' en caracteres griegos. Ahora estás listo para tu primera ronda de desafío Kahoot sobre la geografía e inicios de Grecia.", () => {
+                    goToStage('kahoot1');
+                });
+            } else {
+                loseLife();
+                if (gameState.lives > 0) {
+                    showErrorNotice("Combinación incorrecta", "Las piedras no encajan en la cerradura del templo. Asegúrate de que las letras griegas formen la palabra 'POLIS' de izquierda a derecha.");
+                }
+            }
+        }
+
+        // PUZLE 2: COFRE CON CANDADO NUMÉRICO
+        function pressPadlockKey(num) {
+            playSound('click');
+            if (gameState.puzzle2State.enteredCode.length < 4) {
+                gameState.puzzle2State.enteredCode += num;
+                render();
+            }
+        }
+
+        function clearPadlock() {
+            playSound('click');
+            gameState.puzzle2State.enteredCode = '';
+            render();
+        }
+
+        function checkPuzzle2() {
+            const code = gameState.puzzle2State.enteredCode;
+            // Clave: 323 (año fallecimiento) + 4 (reinos helenísticos) = 3234
+            if (code === '3234') {
+                playSound('success');
+                gameState.score += 500;
+                showSuccessScreen("¡Cofre Abierto!", "El candado del cofre se abre con un sonoro estallido dorado. Has recuperado las memorias perdidas de Alejandro Magno. ¡Prepárate para la prueba de la época clásica!", () => {
+                    goToStage('kahoot2');
+                });
+            } else {
+                loseLife();
+                if (gameState.lives > 0) {
+                    showErrorNotice("Código erróneo", "El candado permanece sellado. Revisa las pistas históricas de tus apuntes en el Pergamino sobre el año del fallecimiento de Alejandro Magno y las divisiones del imperio.");
+                    clearPadlock();
+                }
+            }
+        }
+
+        // PUZLE 3: ALTAR DE ALIANZAS (EMPAREJAR CONCEPTOS)
+        function selectPuzzle3Item(side, id) {
+            playSound('click');
+            if (side === 'left') {
+                gameState.puzzle3State.selectedLeft = id;
+            } else {
+                gameState.puzzle3State.selectedRight = id;
+            }
+            render();
+            
+            // Si hay uno seleccionado en cada columna, intentar emparejar automáticamente
+            if (gameState.puzzle3State.selectedLeft && gameState.puzzle3State.selectedRight) {
+                if (gameState.puzzle3State.selectedLeft === gameState.puzzle3State.selectedRight) {
+                    // ¡Emparejado con éxito!
+                    playSound('success');
+                    gameState.puzzle3State.matchedPairs.push(gameState.puzzle3State.selectedLeft);
+                    gameState.puzzle3State.selectedLeft = null;
+                    gameState.puzzle3State.selectedRight = null;
+                    render();
+                } else {
+                    // Emparejamiento fallido momentáneo
+                    playSound('error');
+                    gameState.puzzle3State.selectedLeft = null;
+                    gameState.puzzle3State.selectedRight = null;
+                    render();
+                }
+            }
+        }
+
+        function checkPuzzle3() {
+            const matched = gameState.puzzle3State.matchedPairs.length;
+            if (matched === 4) {
+                playSound('success');
+                gameState.score += 500;
+                showSuccessScreen("¡Altar del Olimpo Encendido!", "La energía divina de Zeus fluye a través del altar iluminando la cumbre del monte. ¡Vamos a por tu ronda final de preguntas sobre el periodo Helenístico!", () => {
+                    goToStage('kahoot3');
+                });
+            } else {
+                loseLife();
+                if (gameState.lives > 0) {
+                    showErrorNotice("Altar Desequilibrado", "Debes conectar todos los pares para poder canalizar de forma segura el poder del Olimpo.");
+                }
+            }
+        }
+
+        // MAQUETA Y CONTROL DEL DESAFÍO KAHOOT
+        function renderKahootScreen(stageKey) {
+            const currentQuestions = kahootQuestions[stageKey];
+            const qIndex = gameState.kahootQuestionIndex;
+            const currentQ = currentQuestions[qIndex];
+            
+            // Colores característicos estilo Kahoot
+            const colors = [
+                { bg: 'bg-rose-600 hover:bg-rose-500 border-rose-700', shape: '▲' },
+                { bg: 'bg-blue-600 hover:bg-blue-500 border-blue-700', shape: '◆' },
+                { bg: 'bg-yellow-500 hover:bg-yellow-400 border-yellow-600 text-slate-950', shape: '●' },
+                { bg: 'bg-emerald-600 hover:bg-emerald-500 border-emerald-700', shape: '■' }
+            ];
+
+            return `
+                <div class="space-y-6">
+                    <!-- Cabecera de pregunta -->
+                    <div class="flex justify-between items-center border-b border-slate-800 pb-3">
+                        <span class="text-xs uppercase text-amber-500 font-bold tracking-widest">Pregunta Kahoot ${qIndex + 1} de 3</span>
+                        <div class="flex items-center space-x-2">
+                            <span class="text-xs text-slate-400 font-bold">Tiempo restante:</span>
+                            <span id="kahoot-timer" class="bg-amber-500 text-slate-950 font-black px-2.5 py-1 rounded-full text-xs">${gameState.timer}s</span>
+                        </div>
+                    </div>
+
+                    <!-- El enunciado de la pregunta -->
+                    <div class="bg-slate-900/50 p-6 rounded-2xl border border-slate-800/80 text-center min-h-[90px] flex items-center justify-center">
+                        <p class="text-base md:text-lg font-bold text-slate-100">${currentQ.q}</p>
+                    </div>
+
+                    <!-- Cuadrícula de opciones tipo Kahoot con símbolos -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        ${currentQ.options.map((opt, index) => {
+                            const col = colors[index];
+                            return `
+                                <button onclick="selectKahootAnswer('${stageKey}', ${index})" class="w-full ${col.bg} border-b-4 text-left p-4 rounded-xl flex items-center space-x-4 transform active:scale-95 transition-all text-sm font-semibold">
+                                    <span class="text-xl font-bold bg-white/10 w-8 h-8 rounded-full flex items-center justify-center">${col.shape}</span>
+                                    <span class="flex-1">${opt.text}</span>
+                                </button>
+                            `;
+                        }).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        // TEMPORIZADOR KAHOOT
+        function startTimer() {
+            gameState.timer = 20;
+            const timerEl = document.getElementById('kahoot-timer');
+            if (timerEl) timerEl.textContent = gameState.timer + 's';
+
+            clearInterval(gameState.timerInterval);
+            gameState.timerInterval = setInterval(() => {
+                gameState.timer--;
+                const timerEl = document.getElementById('kahoot-timer');
+                if (timerEl) {
+                    timerEl.textContent = gameState.timer + 's';
+                }
+                
+                if (gameState.timer <= 0) {
+                    clearInterval(gameState.timerInterval);
+                    loseLife();
+                    if (gameState.lives > 0) {
+                        showErrorNotice("¡Se acabó el tiempo!", "Has tardado demasiado en responder. Los griegos valoraban la rapidez del pensamiento. ¡Vamos a la siguiente!");
+                        advanceKahoot(gameState.currentStage);
+                    }
+                }
+            }, 1000);
+        }
+
+        function selectKahootAnswer(stageKey, optIndex) {
+            clearInterval(gameState.timerInterval);
+            const currentQ = kahootQuestions[stageKey][gameState.kahootQuestionIndex];
+            const isCorrect = currentQ.options[optIndex].isCorrect;
+
+            if (isCorrect) {
+                // El puntaje de Kahoot premia la velocidad: base 500 + hasta 500 puntos según el tiempo sobrante
+                const timeBonus = gameState.timer * 25;
+                const earned = 500 + timeBonus;
+                gameState.score += earned;
+                playSound('success');
+                showSuccessScreen("¡Excelente Respuesta!", `Has acertado la pregunta y consigues <span class="text-emerald-400 font-bold">${earned} puntos</span>. ¡Sigue así!`, () => {
+                    advanceKahoot(stageKey);
+                });
+            } else {
+                loseLife();
+                if (gameState.lives > 0) {
+                    // Mostrar cuál era la correcta
+                    const correctText = currentQ.options.find(o => o.isCorrect).text;
+                    showErrorNotice("Respuesta Incorrecta", `No es la opción correcta. La opción acertada era:<br><br><span class="text-emerald-400 font-bold">"${correctText}"</span>`);
+                    advanceKahoot(stageKey);
+                }
+            }
+        }
+
+        function advanceKahoot(stageKey) {
+            gameState.kahootQuestionIndex++;
+            if (gameState.kahootQuestionIndex < 3) {
+                render();
+                startTimer();
+            } else {
+                // Pasamos al siguiente Templo o Final
+                if (stageKey === 'stage1') {
+                    goToStage('story2');
+                } else if (stageKey === 'stage2') {
+                    goToStage('story3');
+                } else {
+                    goToStage('end');
+                    playSound('victory');
+                }
+            }
+        }
+
+        // PANTALLAS DE NOTIFICACIÓN DE ÉXITO Y ERROR PERSONALIZADAS
+        function showSuccessScreen(title, message, nextCallback) {
+            const container = document.getElementById('screen-container');
+            container.innerHTML = `
+                <div class="text-center py-6 space-y-6">
+                    <span class="text-6xl block animate-bounce">⚡</span>
+                    <h3 class="greek-title text-2xl font-black text-amber-400">${title}</h3>
+                    <p class="text-slate-300 max-w-md mx-auto text-sm md:text-base">${message}</p>
+                    <button id="success-next-btn" class="bg-gradient-to-r from-amber-500 to-yellow-400 text-slate-950 font-black py-3 px-8 rounded-xl hover:scale-105 transition-all shadow-lg">
+                        Continuar Desafío <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            `;
+            document.getElementById('success-next-btn').onclick = () => {
+                playSound('click');
+                nextCallback();
+            };
+        }
+
+        function showErrorNotice(title, message) {
+            const container = document.getElementById('screen-container');
+            container.innerHTML = `
+                <div class="text-center py-6 space-y-6">
+                    <span class="text-6xl block animate-shake">❌</span>
+                    <h3 class="greek-title text-2xl font-black text-rose-500">${title}</h3>
+                    <p class="text-slate-300 max-w-md mx-auto text-sm md:text-base">${message}</p>
+                    <button id="error-retry-btn" class="bg-slate-900 border border-slate-700 text-slate-300 font-bold py-3 px-8 rounded-xl hover:bg-slate-800 transition-all">
+                        Continuar
+                    </button>
+                </div>
+            `;
+            document.getElementById('error-retry-btn').onclick = () => {
+                playSound('click');
+                render();
+                if (gameState.currentStage.startsWith('kahoot')) {
+                    startTimer();
+                }
+            };
+        }
+
+        // MENÚ DE APUNTES (DOSSIER FLOTANTE)
+        function toggleDossier() {
+            playSound('click');
+            const modal = document.getElementById('dossier-modal');
+            modal.classList.toggle('hidden');
+        }
+
+        // CONTROL DE PISTAS DE SABIDURÍA (GLAUKA)
+        function showAthenaHint() {
+            playSound('click');
+            const modal = document.getElementById('hint-modal');
+            const textEl = document.getElementById('hint-text');
+            
+            let hint = "¡Hola, joven griega! Recuerda que puedes abrir el Pergamino de Apuntes en cualquier momento para encontrar las respuestas.";
+            
+            if (gameState.currentStage === 'puzzle1') {
+                hint = "La palabra que buscamos es 'POLIS'. En griego antiguo se escribe utilizando las siguientes correspondencias de letras:\n\nΠ = P, Ο = O, Λ = L, Ι = I, Σ = S.";
+            } else if (gameState.currentStage === 'puzzle2') {
+                hint = "Busca en el pergamino la fecha de fallecimiento de Alejandro Magno (323 a.C.) y el número de reinos helenísticos en los que se dividió su vasto imperio (4). ¡Colócalos uno tras otro!";
+            } else if (gameState.currentStage === 'puzzle3') {
+                hint = "Empareja cada concepto uno a uno. Homero creó la célebre Ilíada. Roxana era la bella princesa asiática que desposó Alejandro. La Democracia es el poder del pueblo en Atenas.";
+            } else if (gameState.currentStage.startsWith('kahoot')) {
+                const qKey = gameState.currentStage === 'kahoot1' ? 'stage1' : gameState.currentStage === 'kahoot2' ? 'stage2' : 'stage3';
+                const currentQ = kahootQuestions[qKey][gameState.kahootQuestionIndex];
+                hint = currentQ.hint;
+            }
+
+            textEl.innerHTML = hint.replace(/\n/g, '<br>');
+            modal.classList.remove('hidden');
+        }
+
+        function closeAthenaHint() {
+            playSound('click');
+            document.getElementById('hint-modal').classList.add('hidden');
+        }
+
+        // INICIALIZACIÓN DE CARGA DEL DOM
+        window.onload = function() {
+            render();
+        };
+    </script>
+</body>
+</html>

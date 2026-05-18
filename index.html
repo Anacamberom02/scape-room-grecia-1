@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Odisea Griega · Dos aventuras para repasar la Antigua Grecia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;800;900&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --terracota:#c75d3f;
+    --terracota-dark:#9c3f24;
+    --marmol:#f4ede0;
+    --marmol-dark:#e8dec9;
+    --tinta:#2a1e16;
+    --tinta-soft:#4a3a2e;
+    --dorado:#c9a04a;
+    --dorado-dark:#a07a2a;
+    --azul-egeo:#2f5d7a;
+    --sombra:0 6px 24px rgba(42,30,22,.18);
+    --sombra-hover:0 14px 40px rgba(42,30,22,.32);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{
+    background:var(--marmol);
+    color:var(--tinta);
+    font-family:'Inter',sans-serif;
+    min-height:100vh;
+    overflow-x:hidden;
+  }
+  body{
+    background-image:
+      radial-gradient(circle at 10% 20%,rgba(199,93,63,.08) 0%,transparent 50%),
+      radial-gradient(circle at 90% 80%,rgba(201,160,74,.08) 0%,transparent 50%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 200 200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0.16 0 0 0 0 0.12 0 0 0 0 0.08 0 0 0 0.04 0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* ============== CABECERA ============== */
+  header.hero{
+    padding:80px 24px 30px;
+    text-align:center;
+    position:relative;
+  }
+  .meandro{
+    height:24px;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 24'%3E%3Cpath d='M0 12 L0 0 L18 0 L18 18 L12 18 L12 6 L6 6 L6 24 L24 24 L24 0 L42 0 L42 18 L36 18 L36 6 L30 6 L30 24 L48 24 L48 0 L60 0' stroke='%23c75d3f' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
+    background-repeat:repeat-x;
+    background-size:auto 100%;
+    opacity:.7;
+    margin:18px auto;
+    max-width:600px;
+  }
+  h1.titulo{
+    font-family:'Cinzel',serif;
+    font-weight:900;
+    font-size:clamp(2.6rem,8vw,5.2rem);
+    letter-spacing:.06em;
+    color:var(--terracota-dark);
+    line-height:1;
+    text-shadow:3px 3px 0 var(--dorado);
+  }
+  .subtitulo{
+    font-family:'Cormorant Garamond',serif;
+    font-style:italic;
+    font-size:clamp(1.15rem,2.5vw,1.6rem);
+    color:var(--tinta-soft);
+    margin-top:10px;
+    max-width:700px;
+    margin-left:auto;
+    margin-right:auto;
+    line-height:1.4;
+  }
+  .columna{
+    position:absolute;
+    top:0;
+    width:32px;
+    height:100%;
+    opacity:.15;
+    pointer-events:none;
+  }
+  .columna.izq{left:4%}
+  .columna.der{right:4%}
+  .columna svg{width:100%;height:100%}
+  @media(max-width:768px){.columna{display:none}}
+
+  /* ============== INTRO ============== */
+  .intro-narrativa{
+    max-width:780px;
+    margin:0 auto;
+    padding:0 24px 20px;
+    text-align:center;
+    font-family:'Cormorant Garamond',serif;
+    font-size:1.25rem;
+    line-height:1.7;
+    color:var(--tinta-soft);
+  }
+  .intro-narrativa em{
+    color:var(--terracota-dark);
+    font-style:italic;
+    font-weight:600;
+  }
+  .pregunta-elige{
+    font-family:'Cinzel',serif;
+    font-size:1.4rem;
+    color:var(--terracota-dark);
+    text-align:center;
+    margin:40px 0 30px;
+    letter-spacing:.05em;
+  }
+  .pregunta-elige::before,
+  .pregunta-elige::after{
+    content:'❦';
+    color:var(--dorado);
+    margin:0 14px;
+    font-size:1.1rem;
+    vertical-align:middle;
+  }
+
+  /* ============== TARJETAS DE AVENTURA ============== */
+  .aventuras-grid{
+    max-width:1100px;
+    margin:0 auto;
+    padding:0 24px 60px;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(340px,1fr));
+    gap:32px;
+  }
+  .aventura-card{
+    background:var(--marmol-dark);
+    border:1px solid rgba(42,30,22,.1);
+    border-radius:16px;
+    overflow:hidden;
+    box-shadow:var(--sombra);
+    transition:all .35s cubic-bezier(.2,.8,.2,1);
+    display:flex;
+    flex-direction:column;
+    cursor:pointer;
+    position:relative;
+  }
+  .aventura-card:hover{
+    transform:translateY(-8px);
+    box-shadow:var(--sombra-hover);
+  }
+  .aventura-card.oscura{
+    background:#1e293b;
+    color:#f1f5f9;
+    border-color:rgba(234,179,8,.3);
+  }
+  .aventura-card .banner{
+    height:140px;
+    position:relative;
+    overflow:hidden;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .banner-1{
+    background:
+      radial-gradient(circle at 30% 50%,rgba(244,237,224,.4) 0%,transparent 50%),
+      linear-gradient(135deg,var(--terracota) 0%,var(--terracota-dark) 60%,var(--dorado-dark) 100%);
+  }
+  .banner-2{
+    background:
+      radial-gradient(circle at 70% 50%,rgba(234,179,8,.4) 0%,transparent 50%),
+      linear-gradient(135deg,#0f172a 0%,#1e293b 50%,#334155 100%);
+  }
+  .banner-icono{
+    font-size:5rem;
+    filter:drop-shadow(2px 4px 6px rgba(0,0,0,.3));
+    z-index:2;
+    animation:flotar 3s ease-in-out infinite;
+  }
+  @keyframes flotar{
+    0%,100%{transform:translateY(0)}
+    50%{transform:translateY(-8px)}
+  }
+  .banner-deco{
+    position:absolute;
+    inset:0;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 60'%3E%3Cpath d='M0 30 L0 0 L20 0 L20 20 L10 20 L10 10 L5 10 L5 30 Z M30 30 L30 0 L50 0 L50 20 L40 20 L40 10 L35 10 L35 30 Z' fill='rgba(255,255,255,0.08)'/%3E%3C/svg%3E");
+    background-size:60px 60px;
+    opacity:.5;
+  }
+  .aventura-body{
+    padding:28px 26px 32px;
+    flex:1;
+    display:flex;
+    flex-direction:column;
+  }
+  .aventura-num{
+    font-family:'Cinzel',serif;
+    font-size:.75rem;
+    letter-spacing:.2em;
+    color:var(--dorado-dark);
+    text-transform:uppercase;
+    margin-bottom:6px;
+  }
+  .aventura-card.oscura .aventura-num{
+    color:#eab308;
+  }
+  .aventura-titulo{
+    font-family:'Cinzel',serif;
+    font-size:1.55rem;
+    font-weight:800;
+    color:var(--terracota-dark);
+    line-height:1.2;
+    margin-bottom:10px;
+    letter-spacing:.03em;
+  }
+  .aventura-card.oscura .aventura-titulo{
+    color:#eab308;
+  }
+  .aventura-descripcion{
+    font-family:'Cormorant Garamond',serif;
+    font-size:1.15rem;
+    line-height:1.55;
+    color:var(--tinta-soft);
+    margin-bottom:18px;
+    flex:1;
+  }
+  .aventura-card.oscura .aventura-descripcion{
+    color:#cbd5e1;
+  }
+  .aventura-tags{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    margin-bottom:22px;
+  }
+  .tag{
+    background:rgba(199,93,63,.12);
+    color:var(--terracota-dark);
+    padding:4px 12px;
+    border-radius:20px;
+    font-size:.75rem;
+    font-weight:600;
+    letter-spacing:.04em;
+  }
+  .aventura-card.oscura .tag{
+    background:rgba(234,179,8,.15);
+    color:#fbbf24;
+  }
+  .btn-jugar{
+    background:var(--terracota);
+    color:var(--marmol);
+    border:none;
+    padding:14px 24px;
+    border-radius:8px;
+    font-family:'Cinzel',serif;
+    font-size:.95rem;
+    font-weight:600;
+    letter-spacing:.08em;
+    cursor:pointer;
+    transition:all .2s;
+    width:100%;
+    text-align:center;
+  }
+  .btn-jugar:hover{
+    background:var(--terracota-dark);
+    transform:scale(1.02);
+  }
+  .aventura-card.oscura .btn-jugar{
+    background:linear-gradient(90deg,#eab308,#fbbf24);
+    color:#0f172a;
+    font-weight:800;
+  }
+  .aventura-card.oscura .btn-jugar:hover{
+    background:linear-gradient(90deg,#fbbf24,#fde047);
+  }
+
+  /* ============== VISTA IFRAME ============== */
+  .vista-juego{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:var(--marmol);
+    z-index:1000;
+    flex-direction:column;
+  }
+  .vista-juego.activa{display:flex}
+  .barra-juego{
+    background:var(--tinta);
+    color:var(--marmol);
+    padding:10px 20px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:10px;
+    box-shadow:0 2px 12px rgba(0,0,0,.3);
+    z-index:10;
+  }
+  .barra-juego-titulo{
+    font-family:'Cinzel',serif;
+    font-size:.95rem;
+    letter-spacing:.1em;
+    color:var(--dorado);
+  }
+  .btn-volver-portada{
+    background:var(--terracota);
+    color:var(--marmol);
+    border:none;
+    padding:8px 16px;
+    border-radius:6px;
+    font-family:'Cinzel',serif;
+    font-size:.8rem;
+    letter-spacing:.08em;
+    cursor:pointer;
+    transition:all .2s;
+  }
+  .btn-volver-portada:hover{
+    background:var(--terracota-dark);
+    transform:translateY(-1px);
+  }
+  iframe.juego-iframe{
+    flex:1;
+    border:none;
+    width:100%;
+    background:var(--marmol);
+  }
+
+  /* ============== FOOTER ============== */
+  footer{
+    text-align:center;
+    padding:36px 20px;
+    font-family:'Cormorant Garamond',serif;
+    font-style:italic;
+    color:var(--tinta-soft);
+    font-size:1rem;
+    border-top:1px solid rgba(42,30,22,.1);
+    background:rgba(232,222,201,.4);
+  }
+  footer p:first-child{
+    font-size:1.15rem;
+    color:var(--terracota-dark);
+    margin-bottom:6px;
+  }
+
+  /* ============== RESPONSIVE ============== */
+  @media (max-width:600px){
+    header.hero{padding:60px 20px 20px}
+    .aventura-body{padding:24px 22px 28px}
+    .aventura-titulo{font-size:1.35rem}
+    .banner-icono{font-size:4rem}
+    .banner{height:120px}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============== PANTALLA DE INICIO (PORTADA) ============== -->
+<div id="portada">
+  <header class="hero">
+    <div class="columna izq">
+      <svg viewBox="0 0 30 600" preserveAspectRatio="none">
+        <rect x="2" y="0" width="26" height="20" fill="#c75d3f"/>
+        <rect x="6" y="20" width="18" height="560" fill="#c75d3f"/>
+        <line x1="10" y1="20" x2="10" y2="580" stroke="#9c3f24" stroke-width="1"/>
+        <line x1="15" y1="20" x2="15" y2="580" stroke="#9c3f24" stroke-width="1"/>
+        <line x1="20" y1="20" x2="20" y2="580" stroke="#9c3f24" stroke-width="1"/>
+        <rect x="0" y="580" width="30" height="20" fill="#c75d3f"/>
+      </svg>
+    </div>
+    <div class="columna der">
+      <svg viewBox="0 0 30 600" preserveAspectRatio="none">
+        <rect x="2" y="0" width="26" height="20" fill="#c75d3f"/>
+        <rect x="6" y="20" width="18" height="560" fill="#c75d3f"/>
+        <line x1="10" y1="20" x2="10" y2="580" stroke="#9c3f24" stroke-width="1"/>
+        <line x1="15" y1="20" x2="15" y2="580" stroke="#9c3f24" stroke-width="1"/>
+        <line x1="20" y1="20" x2="20" y2="580" stroke="#9c3f24" stroke-width="1"/>
+        <rect x="0" y="580" width="30" height="20" fill="#c75d3f"/>
+      </svg>
+    </div>
+
+    <div class="meandro"></div>
+    <h1 class="titulo">ΟΔΥΣΣΕΙΑ</h1>
+    <p class="subtitulo">Repasa la Antigua Grecia escogiendo tu propia aventura · 1º ESO</p>
+    <div class="meandro"></div>
+  </header>
+
+  <div class="intro-narrativa">
+    <p>El <em>Oráculo de Delfos</em> te recibe ante dos caminos. Cada uno guarda una forma distinta de comprobar lo que has aprendido sobre <em>la Hélade</em>, sus polis, sus guerras y la conquista de Alejandro Magno.</p>
+    <p style="margin-top:14px">Elige el que más te apetezca hoy. Ambos te llevarán al saber.</p>
+  </div>
+
+  <div class="pregunta-elige">¿Qué aventura eliges?</div>
+
+  <div class="aventuras-grid">
+
+    <!-- AVENTURA 1: ODISEA GRIEGA -->
+    <div class="aventura-card" onclick="abrirJuego(1)">
+      <div class="banner banner-1">
+        <div class="banner-deco"></div>
+        <div class="banner-icono">⚱️</div>
+      </div>
+      <div class="aventura-body">
+        <div class="aventura-num">Aventura I</div>
+        <div class="aventura-titulo">La Odisea del Saber</div>
+        <p class="aventura-descripcion">
+          Tres modos en uno. Repasa los apuntes por bloques, juega un Kahoot a contrarreloj con 15 preguntas y resuelve un escape room narrativo de 5 salas: Cnossos, el ágora, el Pnyx, las Termópilas y la tienda de Alejandro.
+        </p>
+        <div class="aventura-tags">
+          <span class="tag">📜 Repaso</span>
+          <span class="tag">⚡ Kahoot</span>
+          <span class="tag">🗝️ 5 Salas</span>
+        </div>
+        <button class="btn-jugar">Entrar en la Odisea →</button>
+      </div>
+    </div>
+
+    <!-- AVENTURA 2: ESCAPE DE LA HÉLADE -->
+    <div class="aventura-card oscura" onclick="abrirJuego(2)">
+      <div class="banner banner-2">
+        <div class="banner-deco"></div>
+        <div class="banner-icono">🏛️</div>
+      </div>
+      <div class="aventura-body">
+        <div class="aventura-num">Aventura II</div>
+        <div class="aventura-titulo">Escape de la Hélade</div>
+        <p class="aventura-descripcion">
+          Tres templos, tres puzles y tres rondas de Kahoot. Descifra la palabra POLIS en griego antiguo, abre el cofre de Alejandro con un candado numérico y enciende el altar de Zeus emparejando conceptos. Con vidas, pistas de la lechuza Glauka y certificado final.
+        </p>
+        <div class="aventura-tags">
+          <span class="tag">🔑 3 Puzles</span>
+          <span class="tag">❤️ 3 Vidas</span>
+          <span class="tag">🦉 Pistas</span>
+        </div>
+        <button class="btn-jugar">Entrar al Templo →</button>
+      </div>
+    </div>
+
+  </div>
+
+  <footer>
+    <p>«Ἕν οἶδα ὅτι οὐδὲν οἶδα»</p>
+    <p>Solo sé que no sé nada — Sócrates</p>
+  </footer>
+</div>
+
+<!-- ============== VISTA DE JUEGO (iframe) ============== -->
+<div id="vista-juego" class="vista-juego">
+  <div class="barra-juego">
+    <span class="barra-juego-titulo" id="titulo-juego-activo">Aventura</span>
+    <button class="btn-volver-portada" onclick="cerrarJuego()">← Volver a la portada</button>
+  </div>
+  <iframe id="juego-iframe" class="juego-iframe" src="" title="Aventura"></iframe>
+</div>
+
+<script>
+  // Archivos de las dos aventuras (mismos nombres que en el repo)
+  const JUEGOS = {
+    1: { src: 'odisea-griega.html', titulo: '⚱️ AVENTURA I · LA ODISEA DEL SABER' },
+    2: { src: 'escape-helade.html',  titulo: '🏛️ AVENTURA II · ESCAPE DE LA HÉLADE' }
+  };
+
+  function abrirJuego(n){
+    const j = JUEGOS[n];
+    if(!j) return;
+    document.getElementById('titulo-juego-activo').textContent = j.titulo;
+    document.getElementById('juego-iframe').src = j.src;
+    document.getElementById('portada').style.display = 'none';
+    document.getElementById('vista-juego').classList.add('activa');
+    window.scrollTo({top:0});
+  }
+  function cerrarJuego(){
+    document.getElementById('vista-juego').classList.remove('activa');
+    document.getElementById('juego-iframe').src = '';
+    document.getElementById('portada').style.display = 'block';
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+
+  // Permite que la tecla Escape salga del juego
+  document.addEventListener('keydown', e=>{
+    if(e.key === 'Escape' && document.getElementById('vista-juego').classList.contains('activa')){
+      cerrarJuego();
+    }
+  });
+</script>
+</body>
+</html>

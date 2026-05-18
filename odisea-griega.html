@@ -1,0 +1,1285 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Odisea Griega · Repaso interactivo de la Antigua Grecia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;800&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --terracota:#c75d3f;
+    --terracota-dark:#9c3f24;
+    --marmol:#f4ede0;
+    --marmol-dark:#e8dec9;
+    --tinta:#2a1e16;
+    --tinta-soft:#4a3a2e;
+    --dorado:#c9a04a;
+    --dorado-dark:#a07a2a;
+    --azul-egeo:#2f5d7a;
+    --verde-laurel:#5a7a3a;
+    --rojo-purpura:#8b2c2c;
+    --sombra:0 4px 18px rgba(42,30,22,.18);
+    --sombra-hover:0 10px 30px rgba(42,30,22,.28);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{
+    background:var(--marmol);
+    color:var(--tinta);
+    font-family:'Inter',sans-serif;
+    min-height:100vh;
+    overflow-x:hidden;
+  }
+  body{
+    background-image:
+      radial-gradient(circle at 10% 20%,rgba(199,93,63,.08) 0%,transparent 50%),
+      radial-gradient(circle at 90% 80%,rgba(201,160,74,.08) 0%,transparent 50%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200' viewBox='0 0 200 200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0.16 0 0 0 0 0.12 0 0 0 0 0.08 0 0 0 0.04 0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  /* ============== CABECERA ============== */
+  header.hero{
+    padding:60px 24px 30px;
+    text-align:center;
+    position:relative;
+  }
+  .meandro{
+    height:24px;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 24'%3E%3Cpath d='M0 12 L0 0 L18 0 L18 18 L12 18 L12 6 L6 6 L6 24 L24 24 L24 0 L42 0 L42 18 L36 18 L36 6 L30 6 L30 24 L48 24 L48 0 L60 0' stroke='%23c75d3f' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
+    background-repeat:repeat-x;
+    background-size:auto 100%;
+    opacity:.7;
+    margin:18px 0;
+  }
+  h1.titulo{
+    font-family:'Cinzel',serif;
+    font-weight:800;
+    font-size:clamp(2.4rem,7vw,4.6rem);
+    letter-spacing:.06em;
+    color:var(--terracota-dark);
+    line-height:1;
+    text-shadow:2px 2px 0 var(--dorado);
+  }
+  .subtitulo{
+    font-family:'Cormorant Garamond',serif;
+    font-style:italic;
+    font-size:clamp(1.1rem,2.5vw,1.5rem);
+    color:var(--tinta-soft);
+    margin-top:8px;
+  }
+  .progreso-global{
+    max-width:600px;
+    margin:24px auto 0;
+    background:var(--marmol-dark);
+    border:1px solid rgba(42,30,22,.12);
+    border-radius:8px;
+    padding:14px 18px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:10px;
+    font-family:'Cinzel',serif;
+    font-size:.85rem;
+    letter-spacing:.08em;
+  }
+  .badge-pts{
+    background:var(--terracota);
+    color:var(--marmol);
+    padding:4px 12px;
+    border-radius:20px;
+    font-weight:600;
+  }
+  .btn-reset{
+    background:none;
+    border:1px solid var(--tinta-soft);
+    color:var(--tinta-soft);
+    padding:4px 10px;
+    border-radius:4px;
+    font-size:.7rem;
+    cursor:pointer;
+    font-family:'Inter',sans-serif;
+    transition:all .2s;
+  }
+  .btn-reset:hover{background:var(--tinta-soft);color:var(--marmol)}
+
+  /* ============== MENÚ PRINCIPAL ============== */
+  .menu-modos{
+    max-width:1200px;
+    margin:0 auto;
+    padding:40px 24px;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:28px;
+  }
+  .modo-card{
+    background:var(--marmol-dark);
+    border:1px solid rgba(42,30,22,.1);
+    border-radius:12px;
+    padding:32px 24px;
+    cursor:pointer;
+    transition:all .35s cubic-bezier(.2,.8,.2,1);
+    position:relative;
+    overflow:hidden;
+    box-shadow:var(--sombra);
+  }
+  .modo-card::before{
+    content:'';
+    position:absolute;
+    top:0;left:0;right:0;
+    height:4px;
+    background:linear-gradient(90deg,var(--terracota),var(--dorado),var(--terracota));
+  }
+  .modo-card:hover{
+    transform:translateY(-6px);
+    box-shadow:var(--sombra-hover);
+  }
+  .modo-icono{
+    font-size:3.5rem;
+    margin-bottom:14px;
+    display:block;
+  }
+  .modo-card h2{
+    font-family:'Cinzel',serif;
+    font-size:1.6rem;
+    color:var(--terracota-dark);
+    margin-bottom:10px;
+    letter-spacing:.04em;
+  }
+  .modo-card p{
+    font-family:'Cormorant Garamond',serif;
+    font-size:1.15rem;
+    color:var(--tinta-soft);
+    line-height:1.5;
+  }
+  .modo-status{
+    margin-top:14px;
+    font-size:.8rem;
+    color:var(--verde-laurel);
+    font-weight:600;
+    letter-spacing:.05em;
+  }
+
+  /* ============== VISTAS ============== */
+  .vista{display:none;animation:fadeIn .4s ease}
+  .vista.activa{display:block}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+  .container-vista{
+    max-width:900px;
+    margin:0 auto;
+    padding:30px 24px 60px;
+  }
+  .btn-volver{
+    background:none;
+    border:none;
+    color:var(--tinta-soft);
+    font-family:'Cinzel',serif;
+    font-size:.85rem;
+    letter-spacing:.1em;
+    cursor:pointer;
+    padding:8px 0;
+    margin-bottom:20px;
+    transition:color .2s;
+  }
+  .btn-volver:hover{color:var(--terracota)}
+
+  /* ============== MODO REPASO ============== */
+  .bloques-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:20px;
+    margin-top:24px;
+  }
+  .bloque-tema{
+    background:var(--marmol-dark);
+    border-radius:10px;
+    padding:24px;
+    border-left:5px solid var(--terracota);
+    cursor:pointer;
+    transition:all .25s;
+    box-shadow:var(--sombra);
+  }
+  .bloque-tema:hover{transform:translateX(4px);box-shadow:var(--sombra-hover)}
+  .bloque-tema h3{
+    font-family:'Cinzel',serif;
+    color:var(--terracota-dark);
+    font-size:1.15rem;
+    margin-bottom:8px;
+  }
+  .bloque-tema p{
+    font-family:'Cormorant Garamond',serif;
+    font-size:1.05rem;
+    color:var(--tinta-soft);
+  }
+  .contenido-tema{
+    background:var(--marmol-dark);
+    border-radius:12px;
+    padding:32px;
+    margin-top:24px;
+    box-shadow:var(--sombra);
+    font-family:'Cormorant Garamond',serif;
+    font-size:1.15rem;
+    line-height:1.7;
+    color:var(--tinta);
+  }
+  .contenido-tema h3{
+    font-family:'Cinzel',serif;
+    color:var(--terracota-dark);
+    margin-bottom:16px;
+    font-size:1.5rem;
+    border-bottom:2px solid var(--dorado);
+    padding-bottom:8px;
+  }
+  .contenido-tema h4{
+    font-family:'Cinzel',serif;
+    color:var(--azul-egeo);
+    margin:18px 0 8px;
+    font-size:1.1rem;
+  }
+  .contenido-tema p{margin-bottom:12px}
+  .contenido-tema ul{margin:10px 0 14px 24px}
+  .contenido-tema li{margin-bottom:6px}
+  .contenido-tema strong{color:var(--terracota-dark);font-weight:600}
+  .contenido-tema em{color:var(--azul-egeo);font-style:italic}
+
+  /* ============== MODO KAHOOT ============== */
+  .kahoot-panel{
+    background:var(--marmol-dark);
+    border-radius:14px;
+    padding:30px;
+    box-shadow:var(--sombra);
+    margin-top:20px;
+  }
+  .kahoot-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:22px;
+    padding-bottom:14px;
+    border-bottom:1px solid rgba(42,30,22,.1);
+    flex-wrap:wrap;
+    gap:10px;
+    font-family:'Cinzel',serif;
+    font-size:.85rem;
+    letter-spacing:.08em;
+  }
+  .timer-bar{
+    height:8px;
+    background:rgba(42,30,22,.1);
+    border-radius:4px;
+    overflow:hidden;
+    margin-bottom:20px;
+  }
+  .timer-fill{
+    height:100%;
+    background:linear-gradient(90deg,var(--verde-laurel),var(--dorado),var(--terracota));
+    transition:width .1s linear;
+  }
+  .kahoot-pregunta{
+    font-family:'Cinzel',serif;
+    font-size:1.5rem;
+    color:var(--tinta);
+    text-align:center;
+    margin:20px 0 28px;
+    line-height:1.4;
+    min-height:80px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .kahoot-opciones{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:14px;
+  }
+  .opcion-kahoot{
+    background:var(--terracota);
+    color:var(--marmol);
+    border:none;
+    padding:24px 18px;
+    border-radius:10px;
+    font-family:'Cinzel',serif;
+    font-size:1rem;
+    cursor:pointer;
+    transition:all .2s;
+    text-align:left;
+    position:relative;
+    overflow:hidden;
+    letter-spacing:.03em;
+    min-height:80px;
+  }
+  .opcion-kahoot:nth-child(2){background:var(--azul-egeo)}
+  .opcion-kahoot:nth-child(3){background:var(--verde-laurel)}
+  .opcion-kahoot:nth-child(4){background:var(--dorado-dark)}
+  .opcion-kahoot:hover{transform:scale(1.02);box-shadow:var(--sombra-hover)}
+  .opcion-kahoot.correcta{
+    background:var(--verde-laurel) !important;
+    animation:pulse .6s ease;
+  }
+  .opcion-kahoot.incorrecta{
+    background:var(--rojo-purpura) !important;
+    opacity:.7;
+  }
+  .opcion-kahoot:disabled{cursor:not-allowed}
+  @keyframes pulse{
+    0%,100%{transform:scale(1)}
+    50%{transform:scale(1.05)}
+  }
+  .kahoot-feedback{
+    text-align:center;
+    margin-top:24px;
+    padding:18px;
+    border-radius:8px;
+    font-family:'Cormorant Garamond',serif;
+    font-size:1.15rem;
+    display:none;
+  }
+  .kahoot-feedback.show{display:block;animation:fadeIn .4s}
+  .kahoot-feedback.correcto{background:rgba(90,122,58,.15);color:var(--verde-laurel)}
+  .kahoot-feedback.incorrecto{background:rgba(139,44,44,.12);color:var(--rojo-purpura)}
+  .btn-siguiente{
+    background:var(--tinta);
+    color:var(--marmol);
+    border:none;
+    padding:12px 28px;
+    border-radius:6px;
+    font-family:'Cinzel',serif;
+    letter-spacing:.1em;
+    font-size:.9rem;
+    cursor:pointer;
+    margin-top:16px;
+    transition:all .2s;
+  }
+  .btn-siguiente:hover{background:var(--terracota-dark);transform:translateY(-2px)}
+
+  /* Pantalla final Kahoot */
+  .kahoot-final{
+    text-align:center;
+    padding:40px 20px;
+  }
+  .kahoot-final h2{
+    font-family:'Cinzel',serif;
+    font-size:2.4rem;
+    color:var(--terracota-dark);
+    margin-bottom:12px;
+  }
+  .kahoot-final .puntaje{
+    font-family:'Cinzel',serif;
+    font-size:4rem;
+    color:var(--dorado);
+    text-shadow:2px 2px 0 var(--terracota-dark);
+    margin:20px 0;
+  }
+  .kahoot-final p{
+    font-family:'Cormorant Garamond',serif;
+    font-size:1.3rem;
+    color:var(--tinta-soft);
+    font-style:italic;
+    margin-bottom:24px;
+  }
+
+  /* ============== ESCAPE ROOM ============== */
+  .escape-intro{
+    background:linear-gradient(135deg,var(--tinta) 0%,var(--tinta-soft) 100%);
+    color:var(--marmol);
+    border-radius:14px;
+    padding:40px 30px;
+    text-align:center;
+    box-shadow:var(--sombra);
+    margin-top:20px;
+    border:2px solid var(--dorado);
+  }
+  .escape-intro h2{
+    font-family:'Cinzel',serif;
+    font-size:2rem;
+    color:var(--dorado);
+    margin-bottom:16px;
+    letter-spacing:.08em;
+  }
+  .escape-intro p{
+    font-family:'Cormorant Garamond',serif;
+    font-size:1.2rem;
+    line-height:1.6;
+    margin-bottom:14px;
+    font-style:italic;
+  }
+  .salas-progreso{
+    display:flex;
+    justify-content:center;
+    gap:10px;
+    margin:24px 0;
+    flex-wrap:wrap;
+  }
+  .sala-icono{
+    width:50px;
+    height:50px;
+    border-radius:50%;
+    background:rgba(244,237,224,.1);
+    border:2px solid var(--dorado);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:1.4rem;
+    transition:all .3s;
+  }
+  .sala-icono.completada{
+    background:var(--verde-laurel);
+    border-color:var(--verde-laurel);
+  }
+  .sala-icono.actual{
+    animation:glow 1.5s ease-in-out infinite;
+  }
+  @keyframes glow{
+    0%,100%{box-shadow:0 0 0 0 rgba(201,160,74,.6)}
+    50%{box-shadow:0 0 0 12px rgba(201,160,74,0)}
+  }
+  .sala-card{
+    background:var(--marmol-dark);
+    border-radius:14px;
+    padding:32px;
+    box-shadow:var(--sombra);
+    margin-top:20px;
+    border-top:5px solid var(--terracota);
+  }
+  .sala-titulo{
+    font-family:'Cinzel',serif;
+    color:var(--terracota-dark);
+    font-size:1.6rem;
+    margin-bottom:10px;
+    letter-spacing:.05em;
+  }
+  .sala-narrativa{
+    font-family:'Cormorant Garamond',serif;
+    font-style:italic;
+    font-size:1.2rem;
+    color:var(--tinta-soft);
+    line-height:1.6;
+    margin-bottom:24px;
+    padding:14px 18px;
+    background:rgba(199,93,63,.06);
+    border-left:3px solid var(--terracota);
+    border-radius:4px;
+  }
+  .sala-acertijo{
+    font-family:'Cinzel',serif;
+    color:var(--azul-egeo);
+    font-size:1.15rem;
+    margin-bottom:20px;
+    line-height:1.5;
+  }
+  .acertijo-pistas{
+    background:rgba(201,160,74,.1);
+    border-radius:8px;
+    padding:16px;
+    margin:16px 0;
+    font-family:'Cormorant Garamond',serif;
+    font-size:1.05rem;
+  }
+  .acertijo-pistas strong{
+    font-family:'Cinzel',serif;
+    color:var(--dorado-dark);
+    display:block;
+    margin-bottom:6px;
+    font-size:.85rem;
+    letter-spacing:.1em;
+  }
+  .input-respuesta{
+    width:100%;
+    padding:14px 18px;
+    border:2px solid rgba(42,30,22,.15);
+    background:var(--marmol);
+    border-radius:8px;
+    font-family:'Cinzel',serif;
+    font-size:1.1rem;
+    color:var(--tinta);
+    margin-top:14px;
+    transition:border .2s;
+    letter-spacing:.05em;
+  }
+  .input-respuesta:focus{
+    outline:none;
+    border-color:var(--terracota);
+  }
+  .acciones-sala{
+    display:flex;
+    gap:12px;
+    margin-top:16px;
+    flex-wrap:wrap;
+  }
+  .btn-comprobar{
+    background:var(--terracota);
+    color:var(--marmol);
+    border:none;
+    padding:12px 24px;
+    border-radius:6px;
+    font-family:'Cinzel',serif;
+    font-size:.9rem;
+    letter-spacing:.08em;
+    cursor:pointer;
+    transition:all .2s;
+  }
+  .btn-comprobar:hover{background:var(--terracota-dark);transform:translateY(-2px)}
+  .btn-pista{
+    background:transparent;
+    color:var(--dorado-dark);
+    border:1px solid var(--dorado-dark);
+    padding:12px 20px;
+    border-radius:6px;
+    font-family:'Cinzel',serif;
+    font-size:.85rem;
+    cursor:pointer;
+    transition:all .2s;
+  }
+  .btn-pista:hover{background:var(--dorado-dark);color:var(--marmol)}
+  .pista-revelada{
+    background:rgba(201,160,74,.15);
+    padding:12px 16px;
+    border-radius:6px;
+    margin-top:12px;
+    font-family:'Cormorant Garamond',serif;
+    font-size:1.05rem;
+    color:var(--tinta-soft);
+    border-left:3px solid var(--dorado);
+  }
+  .feedback-escape{
+    margin-top:18px;
+    padding:14px;
+    border-radius:6px;
+    font-family:'Cormorant Garamond',serif;
+    font-size:1.1rem;
+    display:none;
+  }
+  .feedback-escape.show{display:block;animation:fadeIn .4s}
+  .feedback-escape.exito{background:rgba(90,122,58,.15);color:var(--verde-laurel);border-left:3px solid var(--verde-laurel)}
+  .feedback-escape.error{background:rgba(139,44,44,.12);color:var(--rojo-purpura);border-left:3px solid var(--rojo-purpura)}
+
+  /* Victoria escape */
+  .victoria-escape{
+    text-align:center;
+    padding:50px 30px;
+    background:linear-gradient(135deg,var(--dorado) 0%,var(--terracota) 100%);
+    border-radius:14px;
+    color:var(--marmol);
+    box-shadow:var(--sombra-hover);
+    margin-top:20px;
+  }
+  .victoria-escape h2{
+    font-family:'Cinzel',serif;
+    font-size:2.8rem;
+    margin-bottom:14px;
+    text-shadow:2px 2px 0 var(--terracota-dark);
+  }
+  .victoria-escape p{
+    font-family:'Cormorant Garamond',serif;
+    font-style:italic;
+    font-size:1.3rem;
+    line-height:1.6;
+    margin-bottom:14px;
+  }
+  .corona{font-size:5rem;margin-bottom:20px;display:inline-block;animation:bounce 1s ease infinite}
+  @keyframes bounce{
+    0%,100%{transform:translateY(0)}
+    50%{transform:translateY(-10px)}
+  }
+
+  /* ============== RESPONSIVE ============== */
+  @media (max-width:600px){
+    .kahoot-opciones{grid-template-columns:1fr}
+    .kahoot-pregunta{font-size:1.2rem}
+    .modo-card{padding:24px 20px}
+    .container-vista{padding:20px 16px 40px}
+    .sala-card,.contenido-tema{padding:24px 20px}
+  }
+
+  /* Columnas decorativas en cabecera */
+  .columna{
+    position:absolute;
+    top:0;
+    width:30px;
+    height:100%;
+    opacity:.15;
+    pointer-events:none;
+  }
+  .columna.izq{left:5%}
+  .columna.der{right:5%}
+  .columna svg{width:100%;height:100%}
+  @media(max-width:768px){.columna{display:none}}
+
+  footer{
+    text-align:center;
+    padding:30px 20px;
+    font-family:'Cormorant Garamond',serif;
+    font-style:italic;
+    color:var(--tinta-soft);
+    font-size:.95rem;
+    border-top:1px solid rgba(42,30,22,.1);
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="columna izq">
+    <svg viewBox="0 0 30 600" preserveAspectRatio="none">
+      <rect x="2" y="0" width="26" height="20" fill="#c75d3f"/>
+      <rect x="6" y="20" width="18" height="560" fill="#c75d3f"/>
+      <line x1="10" y1="20" x2="10" y2="580" stroke="#9c3f24" stroke-width="1"/>
+      <line x1="15" y1="20" x2="15" y2="580" stroke="#9c3f24" stroke-width="1"/>
+      <line x1="20" y1="20" x2="20" y2="580" stroke="#9c3f24" stroke-width="1"/>
+      <rect x="0" y="580" width="30" height="20" fill="#c75d3f"/>
+    </svg>
+  </div>
+  <div class="columna der">
+    <svg viewBox="0 0 30 600" preserveAspectRatio="none">
+      <rect x="2" y="0" width="26" height="20" fill="#c75d3f"/>
+      <rect x="6" y="20" width="18" height="560" fill="#c75d3f"/>
+      <line x1="10" y1="20" x2="10" y2="580" stroke="#9c3f24" stroke-width="1"/>
+      <line x1="15" y1="20" x2="15" y2="580" stroke="#9c3f24" stroke-width="1"/>
+      <line x1="20" y1="20" x2="20" y2="580" stroke="#9c3f24" stroke-width="1"/>
+      <rect x="0" y="580" width="30" height="20" fill="#c75d3f"/>
+    </svg>
+  </div>
+
+  <div class="meandro"></div>
+  <h1 class="titulo">ΟΔΥΣΣΕΙΑ</h1>
+  <p class="subtitulo">Una odisea por la Antigua Grecia · 1º ESO</p>
+  <div class="meandro"></div>
+
+  <div class="progreso-global">
+    <span>⚱️ Tu progreso</span>
+    <span class="badge-pts" id="puntos-totales">0 puntos</span>
+    <span>🏛️ Salas: <span id="salas-completadas">0</span>/5</span>
+    <button class="btn-reset" onclick="resetearTodo()">Reiniciar todo</button>
+  </div>
+</header>
+
+<!-- ============== VISTA: MENÚ ============== -->
+<div id="vista-menu" class="vista activa">
+  <div class="menu-modos">
+    <div class="modo-card" onclick="irA('vista-repaso')">
+      <span class="modo-icono">📜</span>
+      <h2>Repaso</h2>
+      <p>Estudia los apuntes organizados por bloques: Hélade, polis, Atenas, Esparta, guerras médicas, Alejandro Magno…</p>
+      <div class="modo-status">10 bloques disponibles</div>
+    </div>
+
+    <div class="modo-card" onclick="irA('vista-kahoot')">
+      <span class="modo-icono">⚡</span>
+      <h2>Modo Kahoot</h2>
+      <p>15 preguntas rápidas a contrarreloj. Cuanto más rápido respondas, más puntos consigues. ¡A por la corona!</p>
+      <div class="modo-status">15 preguntas · 20 segundos cada una</div>
+    </div>
+
+    <div class="modo-card" onclick="irA('vista-escape')">
+      <span class="modo-icono">🗝️</span>
+      <h2>Escape Room</h2>
+      <p>5 salas con acertijos de la Antigua Grecia: Cnossos, el ágora, el Pnyx, las Termópilas y la tumba de Alejandro.</p>
+      <div class="modo-status" id="estado-escape">5 salas · acertijos basados en los apuntes</div>
+    </div>
+  </div>
+</div>
+
+<!-- ============== VISTA: REPASO ============== -->
+<div id="vista-repaso" class="vista">
+  <div class="container-vista">
+    <button class="btn-volver" onclick="irA('vista-menu')">← Volver al menú</button>
+    <h2 style="font-family:'Cinzel',serif;color:var(--terracota-dark);font-size:2rem;letter-spacing:.05em">Bloques de estudio</h2>
+    <p style="font-family:'Cormorant Garamond',serif;font-size:1.15rem;color:var(--tinta-soft);margin-top:6px;font-style:italic">Elige un bloque para repasar los apuntes</p>
+
+    <div class="bloques-grid" id="bloques-grid"></div>
+    <div id="contenido-tema-actual"></div>
+  </div>
+</div>
+
+<!-- ============== VISTA: KAHOOT ============== -->
+<div id="vista-kahoot" class="vista">
+  <div class="container-vista">
+    <button class="btn-volver" onclick="salirKahoot()">← Volver al menú</button>
+    <div id="kahoot-juego" class="kahoot-panel">
+      <div class="kahoot-header">
+        <span>Pregunta <span id="k-num">1</span> / <span id="k-total">15</span></span>
+        <span>⏱️ <span id="k-tiempo">20</span>s</span>
+        <span class="badge-pts">Puntos: <span id="k-puntos">0</span></span>
+      </div>
+      <div class="timer-bar"><div class="timer-fill" id="timer-fill" style="width:100%"></div></div>
+      <div class="kahoot-pregunta" id="k-pregunta"></div>
+      <div class="kahoot-opciones" id="k-opciones"></div>
+      <div class="kahoot-feedback" id="k-feedback"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============== VISTA: ESCAPE ============== -->
+<div id="vista-escape" class="vista">
+  <div class="container-vista">
+    <button class="btn-volver" onclick="irA('vista-menu')">← Volver al menú</button>
+    <div id="escape-contenido"></div>
+  </div>
+</div>
+
+<footer>
+  «Ἕν οἶδα ὅτι οὐδὲν οἶδα» · Solo sé que no sé nada — Sócrates
+</footer>
+
+<script>
+/* ============================================
+   DATOS — APUNTES POR BLOQUES
+   ============================================ */
+const BLOQUES = [
+  { id:'helade', titulo:'La Hélade', icono:'🗺️', resumen:'Situación geográfica y unidad cultural griega.',
+    contenido:`
+      <h3>La Hélade · Situación y cultura</h3>
+      <h4>Situación geográfica</h4>
+      <p>El territorio de la antigua Grecia era mucho mayor que el actual: abarcaba la <strong>península Balcánica</strong>, las costas de <strong>Asia Menor</strong> y muchas islas en los mares <strong>Jónico</strong> y <strong>Egeo</strong>.</p>
+      <p>El relieve, con montañas elevadas y valles estrechos, dificultaba las comunicaciones por tierra. Por eso los griegos no crearon un único Estado, sino que se organizaron en <strong>polis</strong> (ciudades-Estado).</p>
+      <p>El mar fue decisivo: facilitó el <strong>comercio</strong> y el <strong>desarrollo</strong> de la civilización griega.</p>
+      <h4>¿Qué es la Hélade?</h4>
+      <p>Aunque estaban divididos en polis, todos los griegos se sentían <em>helenos</em>, miembros de una misma comunidad: <strong>la Hélade</strong>.</p>
+      <p>Compartían:</p>
+      <ul>
+        <li>Mismas <strong>formas de vida</strong>.</li>
+        <li>Mismos <strong>dioses y héroes</strong> (mitología griega).</li>
+        <li>Misma <strong>lengua y literatura</strong> — los poemas de Homero (<em>la Ilíada</em> y <em>la Odisea</em>).</li>
+        <li>Mismas <strong>celebraciones</strong>, como los Juegos Olímpicos.</li>
+      </ul>
+    `},
+  { id:'polis', titulo:'Las polis', icono:'🏛️', resumen:'Ciudad-Estado, acrópolis, ágora y formas de gobierno.',
+    contenido:`
+      <h3>Las polis</h3>
+      <p>La Hélade estaba compuesta por <strong>ciudades-Estado o polis</strong>. Cada polis tenía sus leyes, su moneda, su ejército y su gobierno propios.</p>
+      <h4>Estructura urbana</h4>
+      <ul>
+        <li><strong>Acrópolis</strong> (parte alta): edificios religiosos.</li>
+        <li><strong>Ágora</strong> (parte baja): plaza donde transcurría la vida pública.</li>
+      </ul>
+      <p>La mayoría vivían de la ganadería y el cultivo (trigo, cebada, vid, olivo). El resto eran artesanos, comerciantes o servicio doméstico.</p>
+      <h4>Formas de gobierno</h4>
+      <ul>
+        <li><strong>Tiranía:</strong> una persona toma el poder por la fuerza. Ej.: Corinto, s. VII a.C.</li>
+        <li><strong>Monarquía:</strong> poder hereditario en un rey. Ej.: Macedonia.</li>
+        <li><strong>Oligarquía:</strong> poder en manos de los <em>aristoi</em> (los mejores). Ej.: Esparta.</li>
+        <li><strong>Democracia:</strong> poder en la asamblea de ciudadanos. Ej.: Atenas.</li>
+      </ul>
+    `},
+  { id:'colonias', titulo:'Expansión colonial', icono:'⛵', resumen:'Siglos VIII–VI a.C., colonias y metrópolis.',
+    contenido:`
+      <h3>La expansión colonial (siglos VIII–VI a.C.)</h3>
+      <p>Los griegos eran <strong>expertos navegantes</strong>. La emigración hacia tierras lejanas estuvo motivada por:</p>
+      <ul>
+        <li>Campesinos sin tierras.</li>
+        <li>Personas que temían caer en la esclavitud por deudas.</li>
+        <li>Huidos de gobiernos tiránicos.</li>
+        <li>Comerciantes y marineros aventureros.</li>
+      </ul>
+      <p>Las polis fomentaron las migraciones para reducir desocupados y conflictividad social.</p>
+      <h4>Zonas de colonización</h4>
+      <ul>
+        <li><strong>Sur de Italia y Sicilia</strong> = <em>Magna Grecia</em> (destaca <strong>Siracusa</strong>).</li>
+        <li>Costa francesa: <strong>Massalia</strong>.</li>
+        <li>Península Ibérica: <strong>Emporion</strong>.</li>
+        <li>Mar Negro: <strong>Trebisonda</strong>.</li>
+        <li>Norte de África / Egipto: <strong>Cirene</strong>.</li>
+      </ul>
+      <p>Usaban la <strong>navegación de cabotaje</strong> (sin alejarse de la costa).</p>
+      <h4>Las colonias</h4>
+      <p>Las nuevas ciudades (<strong>colonias</strong>) imitaban a sus ciudades de origen (<strong>metrópolis</strong>), pero eran <strong>independientes</strong>. Mantenían lazos comerciales y culturales con la metrópoli.</p>
+    `},
+  { id:'atenas-sociedad', titulo:'Sociedad ateniense', icono:'👥', resumen:'Ciudadanos, mujeres, metecos y esclavos.',
+    contenido:`
+      <h3>La sociedad ateniense</h3>
+      <p>No todos los atenienses tenían los mismos derechos. Solo los <strong>ciudadanos</strong> podían votar en la Asamblea.</p>
+      <h4>Ciudadanos</h4>
+      <p>Hombres nacidos de padre y madre ateniense. Votaban, podían ser elegidos para cargos públicos y formaban parte del ejército (pagaban su equipo de <em>hoplita</em>).</p>
+      <h4>No ciudadanos</h4>
+      <ul>
+        <li><strong>Mujeres:</strong> recluidas en el hogar, sin derecho a voto ni a salir solas.</li>
+        <li><strong>Metecos:</strong> extranjeros. Artesanos y comerciantes. Pagaban impuestos pero no podían hacer política.</li>
+        <li><strong>Esclavos:</strong> sin ningún derecho. Trabajaban en casas o en condiciones muy duras (minas).</li>
+      </ul>
+    `},
+  { id:'democracia', titulo:'Democracia ateniense', icono:'🗳️', resumen:'Pericles, la Ecclesía, magistrados y ostracismo.',
+    contenido:`
+      <h3>La democracia ateniense</h3>
+      <p>En Atenas la democracia se instauró en el <strong>508 a.C.</strong> (antes era oligarquía y tiranía). Tuvo su esplendor con <strong>Pericles</strong> (siglo V a.C.).</p>
+      <h4>La Asamblea (Ecclesía)</h4>
+      <ul>
+        <li>Se reunía en el monte <strong>Pnyx</strong>, al menos 4 veces al mes.</li>
+        <li>Para votar había que ser al menos <strong>6.000 ciudadanos</strong>.</li>
+        <li>Votación a <strong>mano alzada</strong>, precedida de un <strong>debate</strong>.</li>
+        <li>Aristóteles llamó <em>demagogos</em> a los oradores que adulaban al pueblo.</li>
+      </ul>
+      <h4>Magistrados elegidos por votación</h4>
+      <ul>
+        <li><strong>Estrategas:</strong> dirigían el ejército.</li>
+        <li><strong>Arcontes:</strong> gobernaban la ciudad.</li>
+        <li><strong>Tesoreros:</strong> gestionaban la hacienda.</li>
+      </ul>
+      <h4>Cargos elegidos por sorteo</h4>
+      <ul>
+        <li><strong>Heliea</strong> (tribunales): 6.000 jueces.</li>
+        <li><strong>Boulé</strong> (consejo): 500 ciudadanos que preparaban las leyes.</li>
+      </ul>
+      <h4>El ostracismo</h4>
+      <p>Una vez al año, se escribía en un trozo de cerámica (<em>óstracon</em>) el nombre de quien podía amenazar la democracia. El más votado era <strong>desterrado 10 años</strong>.</p>
+    `},
+  { id:'esparta', titulo:'Esparta', icono:'🛡️', resumen:'Sociedad militarista, diarquía, ilotas y mujeres espartanas.',
+    contenido:`
+      <h3>Esparta</h3>
+      <p>Polis situada en la región de <strong>Laconia</strong>. Sociedad <strong>militarista</strong>.</p>
+      <h4>Sociedad espartana</h4>
+      <ul>
+        <li><strong>Homoioi</strong> (los iguales): élite ciudadana, dedicada a la guerra. No podían comerciar ni trabajar la tierra.</li>
+        <li><strong>Periecos:</strong> extranjeros libres. Comerciantes y artesanos. Sin derechos políticos.</li>
+        <li><strong>Ilotas:</strong> esclavos que trabajaban la tierra. Mayoría de la población.</li>
+      </ul>
+      <h4>Organización política (oligarquía)</h4>
+      <ul>
+        <li><strong>Diarquía:</strong> dos reyes (uno en guerra, otro gobernando).</li>
+        <li><strong>5 éforos:</strong> supervisaban a los reyes (elegidos cada 5 años).</li>
+        <li><strong>Gerusía:</strong> 28 ancianos + 2 reyes. Preparaban las leyes. Cargo vitalicio.</li>
+        <li><strong>Apella:</strong> asamblea de homoioi. Votaban "sí" o "no" a viva voz — sin debate.</li>
+      </ul>
+      <h4>La mujer espartana</h4>
+      <p>A diferencia de Atenas, tenía <strong>más libertad</strong>: practicaba deporte, podía heredar tierras y gestionar negocios mientras el marido estaba en la guerra. Se buscaban madres fuertes para tener guerreros fuertes.</p>
+    `},
+  { id:'prehelenicas', titulo:'Civilizaciones prehelénicas', icono:'🐂', resumen:'Minoicos (Cnossos) y micénicos.',
+    contenido:`
+      <h3>Las civilizaciones prehelénicas</h3>
+      <p>Desde el II milenio a.C., los pueblos <strong>dorios</strong> y <strong>aqueos</strong> se instalaron en Grecia. Antes existieron dos grandes culturas:</p>
+      <h4>Cultura minoica (Creta, 2700–1450 a.C.)</h4>
+      <p>Civilización de la Edad del Bronce que dominó el Mediterráneo oriental. Destacaba la ciudad de <strong>Cnossos</strong>, con ricos palacios decorados con frescos, calles pavimentadas y alcantarillado.</p>
+      <h4>Cultura micénica (Peloponeso, 1600–1200 a.C.)</h4>
+      <p>Creada por los aqueos. Vivían en ciudades amuralladas como <strong>Micenas</strong>, con armas de bronce y carros de guerra. Mantenían relaciones comerciales con Asia Menor.</p>
+    `},
+  { id:'edades', titulo:'Edad Oscura y Arcaica', icono:'🕯️', resumen:'1100–490 a.C. — formación de las polis.',
+    contenido:`
+      <h3>Edad Oscura y Época Arcaica</h3>
+      <h4>Edad Oscura (1100–776 a.C.)</h4>
+      <p>Comienza tras la caída de los micénicos. Se llama "oscura" porque <strong>apenas hay restos arqueológicos</strong>. En esta etapa se crean las polis, desaparece el comercio marítimo y la sociedad se vuelve rural. Termina con los <strong>primeros Juegos Olímpicos</strong>.</p>
+      <h4>Época Arcaica (776–490 a.C.)</h4>
+      <p>Empieza con los primeros Juegos Olímpicos. Aparece la <strong>expansión colonial</strong> y evolucionan las formas de gobierno. Termina con el inicio de las <strong>guerras médicas</strong>.</p>
+    `},
+  { id:'clasica', titulo:'Época Clásica', icono:'⚔️', resumen:'Guerras médicas, Liga de Delos y guerra del Peloponeso.',
+    contenido:`
+      <h3>La Época Clásica (490–323 a.C.)</h3>
+      <p>Es la época de mayor esplendor. Va desde las <strong>guerras médicas</strong> hasta la <strong>muerte de Alejandro Magno</strong>.</p>
+      <h4>Guerras médicas (490–479 a.C.)</h4>
+      <ul>
+        <li>El persa <strong>Darío I</strong> amenaza Grecia. Victoria griega en la <strong>batalla de Maratón (490 a.C.)</strong>.</li>
+        <li><strong>Jerjes I</strong> retoma la conquista. <strong>Batalla de las Termópilas (480 a.C.)</strong>: los persas vencen a los espartanos.</li>
+        <li>Victorias griegas en <strong>Salamina</strong> (naval, 480 a.C.) y <strong>Platea</strong> (terrestre, 479 a.C.). Los persas abandonan.</li>
+      </ul>
+      <h4>Liga de Delos (477 a.C.)</h4>
+      <p>Alianza dirigida por Atenas. Cada polis aportaba barcos y dinero, guardado en la isla de <strong>Delos</strong>. Atenas se convirtió en hegemónica.</p>
+      <h4>Guerra del Peloponeso (431–404 a.C.)</h4>
+      <p>Atenas (Liga de Delos) contra Esparta (Liga del Peloponeso). Ganó <strong>Esparta</strong>. Fin del esplendor griego.</p>
+      <p>Más tarde, <strong>Filipo II de Macedonia</strong> dominó Atenas en el <strong>338 a.C.</strong></p>
+    `},
+  { id:'alejandro', titulo:'Alejandro Magno', icono:'👑', resumen:'Vida, campañas, muerte y helenismo.',
+    contenido:`
+      <h3>Alejandro Magno (356–323 a.C.)</h3>
+      <p>Hijo de Filipo II, fue educado por <strong>Aristóteles</strong>. Admiraba a Aquiles (<em>la Ilíada</em>).</p>
+      <p>Tras la muerte de su padre (336 a.C.) heredó un reino que dominaba casi toda la Hélade. Estableció la <strong>monarquía</strong>.</p>
+      <h4>Campaña (334–324 a.C.)</h4>
+      <ul>
+        <li><strong>Gránico</strong> (334 a.C.): conquista Asia Menor.</li>
+        <li><strong>Issos</strong> (333 a.C.): derrota a Darío III. Funda <strong>Alejandría</strong> en Egipto.</li>
+        <li>Conquista Babilonia, Susa y Persépolis.</li>
+        <li><strong>Gaugamela</strong> (331 a.C.): derrota definitiva a Darío III.</li>
+        <li>Se casa con <strong>Roxana</strong>.</li>
+        <li><strong>Hidaspes</strong> (río Indo, 326 a.C.): sus soldados se niegan a seguir.</li>
+        <li>Vuelta atravesando el desierto de Gedrosia. Muere en el camino en <strong>323 a.C.</strong>, a los 33 años.</li>
+      </ul>
+      <h4>Tras su muerte</h4>
+      <p>El imperio se dividió en <strong>4 reinos helenísticos</strong>: Macedonia, Egipto (Ptolomeos), Reino Seléucida y Pérgamo.</p>
+      <p>La expansión de la cultura griega se conoce como <strong>helenismo</strong>. Termina con la conquista romana de Egipto (<strong>30 a.C.</strong>).</p>
+    `}
+];
+
+/* ============================================
+   PREGUNTAS KAHOOT (15)
+   ============================================ */
+const PREGUNTAS = [
+  { q:'¿Cómo se llamaba la comunidad cultural a la que se sentían pertenecer todos los griegos?',
+    o:['La Hélade','La Magna Grecia','La Acrópolis','La Apella'], c:0 },
+  { q:'¿Qué eran las polis?',
+    o:['Templos griegos','Ciudades-Estado independientes','Asambleas de ancianos','Barcos de guerra'], c:1 },
+  { q:'¿Dónde se reunía la Asamblea ateniense (Ecclesía)?',
+    o:['En la Acrópolis','En el ágora','En el monte Pnyx','En Delos'], c:2 },
+  { q:'¿Qué forma de gobierno tenía Atenas en el siglo V a.C.?',
+    o:['Monarquía','Oligarquía','Tiranía','Democracia'], c:3 },
+  { q:'¿Y cuál tenía Esparta?',
+    o:['Democracia','Oligarquía','Monarquía absoluta','Tiranía'], c:1 },
+  { q:'¿Cómo se llamaban los esclavos que trabajaban la tierra en Esparta?',
+    o:['Metecos','Periecos','Ilotas','Homoioi'], c:2 },
+  { q:'¿En qué consistía el ostracismo?',
+    o:['Una fiesta religiosa','Desterrar 10 años a un ciudadano peligroso','Un castigo militar','Un tipo de impuesto'], c:1 },
+  { q:'¿Cuántos ciudadanos eran necesarios mínimo para que la Asamblea ateniense votara?',
+    o:['1.000','3.000','6.000','10.000'], c:2 },
+  { q:'¿En qué batalla derrotaron los griegos por primera vez a los persas?',
+    o:['Termópilas','Maratón','Salamina','Gaugamela'], c:1 },
+  { q:'¿Quién fue el maestro de Alejandro Magno?',
+    o:['Sócrates','Platón','Aristóteles','Homero'], c:2 },
+  { q:'¿En qué ciudad fundada por Alejandro estaba la famosa biblioteca?',
+    o:['Babilonia','Persépolis','Alejandría','Atenas'], c:2 },
+  { q:'¿Cuál es la civilización prehelénica que se desarrolló en Creta?',
+    o:['Micénica','Minoica','Dorica','Aquea'], c:1 },
+  { q:'¿Qué nombre recibía la zona del Sur de Italia y Sicilia colonizada por los griegos?',
+    o:['Hispania','Iliria','Magna Grecia','Tracia'], c:2 },
+  { q:'¿Quién dirigía el ejército en la democracia ateniense?',
+    o:['Los arcontes','Los estrategas','Los tesoreros','Los éforos'], c:1 },
+  { q:'¿Con qué acontecimiento termina la Época Clásica griega?',
+    o:['La batalla de Maratón','La muerte de Alejandro Magno','La caída de Troya','La conquista romana'], c:1 }
+];
+
+/* ============================================
+   ESCAPE ROOM — 5 SALAS
+   ============================================ */
+const SALAS = [
+  {
+    id:'cnossos',
+    titulo:'Sala I · El palacio de Cnossos',
+    icono:'🐂',
+    narrativa:'Te encuentras perdida en los corredores de un palacio sin fin, decorado con frescos de toros y delfines. Una voz susurra: "Solo conociendo a mi pueblo podrás salir del laberinto…"',
+    acertijo:'¿A qué civilización prehelénica pertenece este palacio cretense?',
+    pistas:[
+      'Se desarrolló entre el 2700 y el 1450 a.C., en la Edad del Bronce.',
+      'No fueron los aqueos. Su nombre viene del rey legendario Minos.'
+    ],
+    respuestas:['minoica','minoicos','cultura minoica','civilizacion minoica','civilización minoica'],
+    exito:'Las puertas se abren. Los minoicos te dejan pasar al siguiente nivel.'
+  },
+  {
+    id:'agora',
+    titulo:'Sala II · El ágora de Atenas',
+    icono:'🏺',
+    narrativa:'Estás en una plaza llena de gente vendiendo, charlando y discutiendo de política. Un anciano te detiene: "Si quieres seguir avanzando, dime el nombre de la parte alta de la ciudad, donde están los templos."',
+    acertijo:'¿Cómo se llama la parte alta de la polis, donde se encontraban los edificios religiosos?',
+    pistas:[
+      'Empieza por "A" y termina en "polis".',
+      'En Atenas, allí está el Partenón.'
+    ],
+    respuestas:['acropolis','acrópolis','la acropolis','la acrópolis'],
+    exito:'El anciano sonríe y te entrega una moneda con la imagen de Atenea. Puedes continuar.'
+  },
+  {
+    id:'pnyx',
+    titulo:'Sala III · El monte Pnyx',
+    icono:'🗳️',
+    narrativa:'Subes a una colina donde miles de hombres votan a viva voz. Un orador te interpela: "Para entrar en la Asamblea, demuestra que eres digna. ¿Qué nombre recibe el método con el que desterramos 10 años a quien amenaza nuestra democracia?"',
+    acertijo:'Pista escrita en un trozo de cerámica… ¿cómo se llama el procedimiento?',
+    pistas:[
+      'El nombre viene de la palabra griega para "trozo de cerámica" (óstracon).',
+      'Empieza por "O".'
+    ],
+    respuestas:['ostracismo','el ostracismo'],
+    exito:'El orador asiente. Te permite participar en la votación y avanzar.'
+  },
+  {
+    id:'termopilas',
+    titulo:'Sala IV · El paso de las Termópilas',
+    icono:'🛡️',
+    narrativa:'Un estrecho desfiladero. Un guerrero con casco de crin y escudo redondo bloquea el paso. "Soy espartano. Para que me crea de los nuestros, dime el año de esta batalla en la que mi rey Leónidas y los suyos cayeron resistiendo a los persas."',
+    acertijo:'¿En qué año (a.C.) tuvo lugar la batalla de las Termópilas?',
+    pistas:[
+      'Fue durante las guerras médicas, cuando Jerjes I retomó la conquista.',
+      'El mismo año de la batalla naval de Salamina.'
+    ],
+    respuestas:['480','480 a.c.','480 ac','480 a.c','480ac'],
+    exito:'El espartano baja el escudo. "Pasa, helena. Eres digna."'
+  },
+  {
+    id:'alejandro',
+    titulo:'Sala V · La última tienda de Alejandro',
+    icono:'👑',
+    narrativa:'Llegas a una tienda iluminada por antorchas. Sobre un lecho, un joven de 33 años respira con dificultad. A su lado, su esposa persa lo vela. "Antes de partir al Hades —dice él— recuerda mi historia. Dime el nombre de la batalla en la que vencí definitivamente a Darío III."',
+    acertijo:'Año 331 a.C. ¿Qué batalla puso fin al Imperio persa?',
+    pistas:[
+      'No fue ni Issos ni Gránico. Fue la batalla decisiva.',
+      'Empieza por "G".'
+    ],
+    respuestas:['gaugamela','batalla de gaugamela','la batalla de gaugamela'],
+    exito:'Alejandro sonríe por última vez. "Que mi imperio sea para el más fuerte… o para ti." Has resuelto la última sala.'
+  }
+];
+
+/* ============================================
+   ESTADO Y PERSISTENCIA
+   ============================================ */
+let estado = {
+  puntos:0,
+  salasCompletadas:[],
+  bloquesVistos:[],
+  kahootBest:0
+};
+
+function cargar(){
+  try{
+    const d = localStorage.getItem('odisea-griega');
+    if(d) estado = {...estado, ...JSON.parse(d)};
+  }catch(e){}
+  refrescarHeader();
+}
+function guardar(){
+  try{ localStorage.setItem('odisea-griega', JSON.stringify(estado)); }catch(e){}
+  refrescarHeader();
+}
+function refrescarHeader(){
+  document.getElementById('puntos-totales').textContent = estado.puntos + ' puntos';
+  document.getElementById('salas-completadas').textContent = estado.salasCompletadas.length;
+}
+function resetearTodo(){
+  if(confirm('¿Seguro que quieres borrar todo tu progreso?')){
+    estado = {puntos:0,salasCompletadas:[],bloquesVistos:[],kahootBest:0};
+    guardar();
+    irA('vista-menu');
+  }
+}
+
+/* ============================================
+   NAVEGACIÓN
+   ============================================ */
+function irA(idVista){
+  document.querySelectorAll('.vista').forEach(v=>v.classList.remove('activa'));
+  document.getElementById(idVista).classList.add('activa');
+  if(idVista==='vista-repaso') renderRepaso();
+  if(idVista==='vista-kahoot') iniciarKahoot();
+  if(idVista==='vista-escape') renderEscape();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+/* ============================================
+   MODO REPASO
+   ============================================ */
+function renderRepaso(){
+  const grid = document.getElementById('bloques-grid');
+  grid.innerHTML = BLOQUES.map(b=>`
+    <div class="bloque-tema" onclick="abrirBloque('${b.id}')">
+      <h3>${b.icono} ${b.titulo}</h3>
+      <p>${b.resumen}</p>
+    </div>
+  `).join('');
+  document.getElementById('contenido-tema-actual').innerHTML = '';
+}
+function abrirBloque(id){
+  const b = BLOQUES.find(x=>x.id===id);
+  if(!estado.bloquesVistos.includes(id)){
+    estado.bloquesVistos.push(id);
+    estado.puntos += 5;
+    guardar();
+  }
+  document.getElementById('contenido-tema-actual').innerHTML = `<div class="contenido-tema">${b.contenido}</div>`;
+  document.getElementById('contenido-tema-actual').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+/* ============================================
+   MODO KAHOOT
+   ============================================ */
+let kEstado = null;
+let kTimer = null;
+
+function iniciarKahoot(){
+  // Mezclar preguntas
+  const mezcladas = [...PREGUNTAS].sort(()=>Math.random()-0.5);
+  kEstado = { preguntas: mezcladas, idx: 0, puntos: 0, respondida: false };
+  document.getElementById('k-total').textContent = mezcladas.length;
+  mostrarPregunta();
+}
+function mostrarPregunta(){
+  if(kEstado.idx >= kEstado.preguntas.length){ finalKahoot(); return; }
+  const p = kEstado.preguntas[kEstado.idx];
+  kEstado.respondida = false;
+  kEstado.tiempo = 20;
+
+  document.getElementById('kahoot-juego').innerHTML = `
+    <div class="kahoot-header">
+      <span>Pregunta <span>${kEstado.idx+1}</span> / <span>${kEstado.preguntas.length}</span></span>
+      <span>⏱️ <span id="k-tiempo">20</span>s</span>
+      <span class="badge-pts">Puntos: <span id="k-puntos">${kEstado.puntos}</span></span>
+    </div>
+    <div class="timer-bar"><div class="timer-fill" id="timer-fill" style="width:100%"></div></div>
+    <div class="kahoot-pregunta">${p.q}</div>
+    <div class="kahoot-opciones">
+      ${p.o.map((opc,i)=>`<button class="opcion-kahoot" data-i="${i}" onclick="responderKahoot(${i})">${opc}</button>`).join('')}
+    </div>
+    <div class="kahoot-feedback" id="k-feedback"></div>
+  `;
+  iniciarTimer();
+}
+function iniciarTimer(){
+  clearInterval(kTimer);
+  let t = 20;
+  kTimer = setInterval(()=>{
+    t -= 0.1;
+    document.getElementById('k-tiempo').textContent = Math.max(0,t).toFixed(1);
+    document.getElementById('timer-fill').style.width = (t/20*100)+'%';
+    if(t <= 0){
+      clearInterval(kTimer);
+      if(!kEstado.respondida) responderKahoot(-1);
+    }
+  },100);
+  kEstado.tiempoRestante = ()=>t;
+}
+function responderKahoot(idx){
+  if(kEstado.respondida) return;
+  kEstado.respondida = true;
+  clearInterval(kTimer);
+  const p = kEstado.preguntas[kEstado.idx];
+  const botones = document.querySelectorAll('.opcion-kahoot');
+  botones.forEach(b=>{
+    b.disabled = true;
+    if(parseInt(b.dataset.i) === p.c) b.classList.add('correcta');
+    else if(parseInt(b.dataset.i) === idx) b.classList.add('incorrecta');
+  });
+  const fb = document.getElementById('k-feedback');
+  if(idx === p.c){
+    const t = parseFloat(document.getElementById('k-tiempo').textContent);
+    const pts = 100 + Math.floor(t*10);
+    kEstado.puntos += pts;
+    document.getElementById('k-puntos').textContent = kEstado.puntos;
+    fb.className = 'kahoot-feedback show correcto';
+    fb.innerHTML = `✓ ¡Correcto! +${pts} puntos <br><button class="btn-siguiente" onclick="siguienteKahoot()">Siguiente →</button>`;
+  } else {
+    fb.className = 'kahoot-feedback show incorrecto';
+    fb.innerHTML = `✗ La respuesta correcta era: <strong>${p.o[p.c]}</strong><br><button class="btn-siguiente" onclick="siguienteKahoot()">Siguiente →</button>`;
+  }
+}
+function siguienteKahoot(){
+  kEstado.idx++;
+  mostrarPregunta();
+}
+function finalKahoot(){
+  clearInterval(kTimer);
+  const total = kEstado.puntos;
+  estado.puntos += total;
+  if(total > estado.kahootBest) estado.kahootBest = total;
+  guardar();
+  let mensaje, emoji;
+  const max = kEstado.preguntas.length * 300;
+  const ratio = total/max;
+  if(ratio > 0.7){ emoji='🏆'; mensaje='¡Eres una auténtica heroína de la Hélade!'; }
+  else if(ratio > 0.4){ emoji='🌿'; mensaje='Atenea estaría orgullosa de ti.'; }
+  else { emoji='📜'; mensaje='Sigue estudiando, joven discípula.'; }
+  document.getElementById('kahoot-juego').innerHTML = `
+    <div class="kahoot-final">
+      <div style="font-size:5rem">${emoji}</div>
+      <h2>¡Fin de la prueba!</h2>
+      <div class="puntaje">${total}</div>
+      <p>${mensaje}</p>
+      <p style="font-size:1rem;font-family:'Cinzel',serif;letter-spacing:.08em">Mejor marca: ${estado.kahootBest} pts</p>
+      <button class="btn-siguiente" onclick="iniciarKahoot()">Jugar otra vez</button>
+      <button class="btn-siguiente" onclick="irA('vista-menu')" style="background:var(--terracota-dark);margin-left:10px">Volver al menú</button>
+    </div>`;
+}
+function salirKahoot(){
+  clearInterval(kTimer);
+  irA('vista-menu');
+}
+
+/* ============================================
+   ESCAPE ROOM
+   ============================================ */
+let pistasReveladas = {};
+
+function renderEscape(){
+  const cont = document.getElementById('escape-contenido');
+  if(estado.salasCompletadas.length === SALAS.length){
+    cont.innerHTML = `
+      <div class="victoria-escape">
+        <div class="corona">👑</div>
+        <h2>¡Has completado la odisea!</h2>
+        <p>Has cruzado el palacio de Cnossos, el ágora de Atenas, el monte Pnyx, las Termópilas y la tienda de Alejandro Magno.</p>
+        <p>Atenea te concede la corona de laurel del saber.</p>
+        <button class="btn-siguiente" onclick="reiniciarEscape()" style="background:var(--tinta);color:var(--marmol);margin-top:20px">Volver a jugar</button>
+      </div>`;
+    return;
+  }
+  // Intro + estado de salas
+  let html = `
+    <div class="escape-intro">
+      <h2>⚱️ La Odisea del Saber</h2>
+      <p>Cinco salas. Cinco acertijos. Cada uno responde a algo que has estudiado de la Antigua Grecia. Atraviésalas para descubrir el legado helénico.</p>
+      <div class="salas-progreso">
+        ${SALAS.map((s,i)=>{
+          const comp = estado.salasCompletadas.includes(s.id);
+          const actual = !comp && estado.salasCompletadas.length === i;
+          return `<div class="sala-icono ${comp?'completada':''} ${actual?'actual':''}">${comp?'✓':s.icono}</div>`;
+        }).join('')}
+      </div>
+    </div>`;
+
+  // Sala actual
+  const idx = estado.salasCompletadas.length;
+  const sala = SALAS[idx];
+  if(!pistasReveladas[sala.id]) pistasReveladas[sala.id] = 0;
+
+  html += `
+    <div class="sala-card">
+      <div class="sala-titulo">${sala.icono} ${sala.titulo}</div>
+      <div class="sala-narrativa">${sala.narrativa}</div>
+      <div class="sala-acertijo">🔍 ${sala.acertijo}</div>
+      <input type="text" class="input-respuesta" id="resp-${sala.id}" placeholder="Escribe tu respuesta aquí…" onkeypress="if(event.key==='Enter')comprobarSala('${sala.id}')">
+      <div class="acciones-sala">
+        <button class="btn-comprobar" onclick="comprobarSala('${sala.id}')">Comprobar</button>
+        <button class="btn-pista" onclick="pedirPista('${sala.id}')">Pedir pista (${pistasReveladas[sala.id]}/${sala.pistas.length})</button>
+      </div>
+      <div id="pistas-${sala.id}"></div>
+      <div class="feedback-escape" id="fb-${sala.id}"></div>
+    </div>`;
+
+  cont.innerHTML = html;
+  setTimeout(()=>{
+    const inp = document.getElementById('resp-'+sala.id);
+    if(inp) inp.focus();
+  },100);
+}
+function pedirPista(idSala){
+  const sala = SALAS.find(s=>s.id===idSala);
+  if(pistasReveladas[idSala] >= sala.pistas.length){
+    alert('Ya no quedan más pistas');
+    return;
+  }
+  const cont = document.getElementById('pistas-'+idSala);
+  const idx = pistasReveladas[idSala];
+  cont.innerHTML += `<div class="pista-revelada">💡 <strong>Pista ${idx+1}:</strong> ${sala.pistas[idx]}</div>`;
+  pistasReveladas[idSala]++;
+  // Actualizar botón
+  renderEscape();
+}
+function comprobarSala(idSala){
+  const sala = SALAS.find(s=>s.id===idSala);
+  const valor = document.getElementById('resp-'+idSala).value.trim().toLowerCase();
+  const fb = document.getElementById('fb-'+idSala);
+  if(!valor){
+    fb.className = 'feedback-escape show error';
+    fb.textContent = 'Escribe una respuesta primero.';
+    return;
+  }
+  if(sala.respuestas.includes(valor)){
+    fb.className = 'feedback-escape show exito';
+    fb.innerHTML = `✓ ¡Correcto! ${sala.exito}`;
+    estado.salasCompletadas.push(idSala);
+    const bonus = Math.max(50, 200 - pistasReveladas[idSala]*50);
+    estado.puntos += bonus;
+    guardar();
+    setTimeout(()=>renderEscape(), 2500);
+  } else {
+    fb.className = 'feedback-escape show error';
+    fb.textContent = '✗ No es esa la respuesta. Sigue pensando o pide una pista.';
+  }
+}
+function reiniciarEscape(){
+  estado.salasCompletadas = [];
+  pistasReveladas = {};
+  guardar();
+  renderEscape();
+}
+
+/* ============================================
+   INICIO
+   ============================================ */
+cargar();
+</script>
+</body>
+</html>
